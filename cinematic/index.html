@@ -690,7 +690,7 @@
          SLIDE 08 — 7. CHAPTER 4 FINDINGS (1 OF 2): INTERVIEWS & USE CASE DIAGRAM
          ==================================================================== -->
     <section class="slide theme-soft" data-theme="light" data-title="08 · Chapter 4 Findings — Use Case Diagram"
-      data-notes="[8:45 – 10:15 · 1.5 MIN]&#10;&#10;Now we move into our Chapter 4 Findings.&#10;&#10;We conducted Preliminary and Structured Interviews with a 30-year veteran from the AMKOR Facilities Department. Several crucial operational requirements emerged from those sessions:&#10;First, there is no public self-registration — only the Supervisor creates user accounts.&#10;Second, work orders use 3 statuses — Pending, In Progress, and Completed — and staff must be allowed to revert a status back if an issue recurs, provided they enter a mandatory reason that is automatically logged in the audit trail.&#10;Third, uploading a breakdown photo on-site must be optional so engineers are never blocked from submitting a report.&#10;And fourth, notifications should be in-app only, replacing messy WhatsApp chats.&#10;&#10;Using 4-step thematic coding, we mapped all interview findings into 11 Functional Requirements and 4 Non-Functional Requirements, which translate cleanly into the 2-Actor, 7-Use-Case Diagram shown on the right.&#10;As you can see, the Supervisor has access to all 7 Use Cases — including managing users, equipment, and preventive schedules — while the Engineer is strictly scoped to Log In, Manage Work Orders, View Notifications, and their own Dashboard view.&#10;&#10;[ACTION: Click the Use Case Diagram to zoom full-screen if Ts. Dr. Maslina wants to inspect the relationships.]">
+      data-notes="[8:45 – 10:15 · 1.5 MIN]&#10;&#10;Now we move into our Chapter 4 Findings.&#10;&#10;We conducted Preliminary and Structured Interviews with a 30-year veteran from the AMKOR Facilities Department. Four crucial operational rules emerged: no public self-registration, flexible 3-status revert with a mandatory audit reason, optional breakdown photo upload, and in-app notifications only.&#10;&#10;[HIGHLIGHT SECTION 4.2.4 — REQUIREMENTS DERIVATION TECHNIQUES]&#10;Importantly, our requirements were not assumed — in Section 4.2.4, we derived them systematically using two formal Requirements Engineering techniques:&#10;First, the User Goal Technique — identifying our 2 roles, Supervisor and Engineer, and mapping each user's daily operational goals and interview keywords directly to requirements.&#10;Second, the Create, Read, Update, and Delete Technique (Table 4.4) — checking all 6 core data entities across every data operation by role. This ensures zero missing functions and enforces strict audit integrity: for example, work orders cannot be deleted, and status history records are read-only once generated.&#10;&#10;Combining both techniques produced 11 Functional Requirements and 4 Non-Functional Requirements, mapped into the 2-Actor, 7-Use-Case Diagram on the right.&#10;&#10;[ACTION: Click the Use Case Diagram to zoom full-screen if Ts. Dr. Maslina wants to inspect the relationships.]">
       <div class="inner">
         <div class="slide-top reveal d1">
           <div>
@@ -710,12 +710,15 @@
               <p style="font-size:14px;">Validated paper/Excel double work, <strong>2-role plant reality</strong> (Supervisor + merged Engineer/Technician), flexible <strong>3-status revert with mandatory audit reason</strong>, optional breakdown photo upload, and <strong>in-app notifications only</strong> (no WhatsApp or SMS).</p>
             </div>
 
-            <div class="uc-box" style="flex:1;">
-              <div class="sc-top" style="margin-bottom:6px;">
-                <h3 style="font-size:17px;">2. Traceable Requirements (11 Functional + 4 Non-Functional)</h3>
-                <span class="tag-sm green">Specification Synced</span>
+            <div class="uc-box" style="flex:1; border-color:#F59E0B; background:#FFFBEB;">
+              <div class="sc-top" style="margin-bottom:5px;">
+                <h3 style="font-size:16.5px;">2. Techniques Used to Derive Requirements (Section 4.2.4)</h3>
+                <span class="tag-sm green">11 Functional + 4 Non-Functional</span>
               </div>
-              <p style="font-size:14px;">Derived via 4-step thematic coding (<em>Keyword Extraction &#8594; Interview Traceability &#8594; Requirement Classification &#8594; Stakeholder Validation</em>). No public self-registration; 1–3 seconds mobile/desktop load; 7 Facilities utilities only.</p>
+              <p style="font-size:13.4px; line-height:1.45;">
+                <strong>&#8226; User Goal Technique:</strong> Maps daily operational goals &amp; interview keywords for <strong>Supervisor</strong> and <strong>Engineer</strong> directly to traceable requirements.<br/>
+                <strong>&#8226; Create, Read, Update &amp; Delete Technique (Table 4.4):</strong> Evaluates all <strong>6 data entities</strong> by role — preventing missing functions &amp; enforcing audit integrity (<code>work_orders</code> cannot be deleted; <code>status_history</code> is read-only).
+              </p>
             </div>
 
             <div class="uc-dark" style="padding:18px 20px;">

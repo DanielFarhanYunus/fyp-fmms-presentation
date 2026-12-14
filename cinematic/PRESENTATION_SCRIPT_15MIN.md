@@ -115,7 +115,11 @@
 > 3. Uploading a breakdown photo on-site must be **optional** so engineers are never blocked from submitting a report.
 > 4. Notifications must be **in-app only**, replacing messy WhatsApp chats.
 >
-> Using 4-step thematic coding, we mapped all interview findings into **11 Functional Requirements and 4 Non-Functional Requirements**, which translate cleanly into the **2-Actor, 7-Use-Case Diagram** shown on the right.
+> Using **two formal Requirements Engineering techniques (Section 4.2.4)** — rather than assumptions — we systematically derived all requirements:
+> - **User Goal Technique:** Identifies our 2 user roles (Supervisor and Engineer) and maps each actor's daily operational goals and interview keywords directly to traceable requirements.
+> - **Create, Read, Update, and Delete Technique (Table 4.4):** Evaluates all 6 core data entities across Create, Read, Update, and Delete/Deactivate by role — preventing missing functions and enforcing strict audit integrity (for example, `work_orders` cannot be deleted, and `status_history` is strictly read-only once generated).
+>
+> Combining both techniques yielded **11 Functional Requirements and 4 Non-Functional Requirements**, which translate cleanly into the **2-Actor, 7-Use-Case Diagram** shown on the right.
 >
 > As you can see, the **Supervisor** has access to all 7 Use Cases — including managing users, equipment, and preventive schedules — while the **Engineer** is strictly scoped to Log In, Manage Work Orders, View Notifications, and their own Dashboard view.
 >
