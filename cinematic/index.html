@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSP650 Project Progress — Development of Facilities Maintenance Management System for AMKOR Technology Malaysia</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300468C'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='13'%3EFM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261215-v2" />
+</head>
+<body>
+  <!-- Top Progress Line -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Minimal Floating HUD -->
+  <nav class="hud" aria-label="Presentation Controls">
+    <a class="hud-btn" href="../" style="text-decoration:none;" title="Back to Presentation Portal">&#8592; Portal</a>
+    <button class="hud-btn" id="notesBtn" type="button" title="Toggle Speaker Notes (S)">Notes [S]</button>
+    <button class="hud-btn" id="timerBtn" type="button" title="Click to Start/Pause 15:00 Timer · Double-click to Reset">15:00</button>
+    <button class="hud-btn" id="fsBtn" type="button" title="Toggle Fullscreen (F)">Fullscreen [F]</button>
+    <div class="hud-nav">
+      <button class="hud-arrow" id="prevBtn" type="button" aria-label="Previous slide">&#8592;</button>
+      <div class="hud-count" id="hudCount">01 <span>/ 12</span></div>
+      <button class="hud-arrow" id="nextBtn" type="button" aria-label="Next slide">&#8594;</button>
+    </div>
+  </nav>
+
+  <!-- >>> Chevron Section Wipe Overlay -->
+  <div class="chevron-wipe" id="chevronWipe" aria-hidden="true">
+    <div class="chev-track">
+      <svg viewBox="0 0 120 220" fill="none"><path d="M18 16L98 110L18 204" stroke="#00468C" stroke-width="26" stroke-linecap="square"/></svg>
+      <svg viewBox="0 0 120 220" fill="none"><path d="M18 16L98 110L18 204" stroke="#2E86DE" stroke-width="26" stroke-linecap="square"/></svg>
+      <svg viewBox="0 0 120 220" fill="none"><path d="M18 16L98 110L18 204" stroke="#FFFFFF" stroke-width="22" stroke-linecap="square" opacity="0.85"/></svg>
+    </div>
+  </div>
+
+  <main class="deck">
+
+    <!-- ====================================================================
+         SLIDE 01 — 1. TITLE & SUPERVISOR NAME (PROJECT TITLE AS MAIN HERO)
+         ==================================================================== -->
+    <section class="slide theme-dark active" data-theme="dark" data-title="01 · Title & Supervisor Name"
+      data-notes="[0:00 – 1:00 · 1 MIN]&#10;&#10;Assalamualaikum warahmatullahi wabarakatuh, and a very good day to our examiner, Ts. Dr. Maslina Binti Abdul Aziz, and my project supervisor, Madam Fauziah binti Ahmad.&#10;&#10;My name is Muhammad Daniel Farhan bin Ahmad Yunus, student ID 2025119525, from the Bachelor of Information Systems (Hons.) Information Systems Engineering programme.&#10;&#10;Today, I am pleased to present my CSP650 Project Progress for the Development of Facilities Maintenance Management System (FMMS) with Dashboard Capability for AMKOR Technology Malaysia Sdn. Bhd., located in Telok Panglima Garang, Selangor.&#10;&#10;Throughout this 15-minute presentation, I will not only walk through my background, literature review, and methodology, but also highlight three major new findings and updates since my Proposal: first, simplifying the system to 2 real plant roles; second, upgrading our technology stack to Next.js, Supabase, and Vercel; and third, expanding our database from 4 to 6 tables into a live, working Prototype v2.">
+      <img class="bg-photo ken-burns" src="assets/hero-plant-sky.jpg" alt="Semiconductor utility plant cooling towers under blue sky" />
+      <div class="scrim-hero"></div>
+
+      <!-- Overlapping Giant Typography Behind Cut-Out Chiller -->
+      <div class="hero-behind-word" aria-hidden="true">FMMS</div>
+
+      <!-- Foreground Cut-Out Industrial Chiller (True Alpha PNG with Parallax) -->
+      <div class="hero-chiller-wrap" aria-hidden="true">
+        <img src="assets/chiller-cutout.png" alt="Industrial Facilities Chiller Cut-Out" />
+      </div>
+
+      <div class="inner">
+        <div class="cover-content">
+          <div class="reveal d1" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <div class="amkor-badge">
+              <img src="assets/amkor-logo.jpg" alt="AMKOR Technology Malaysia Logo" />
+            </div>
+            <span style="font-family:var(--font-mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#E2E8F0;">
+              AMKOR Facilities Department · Telok Panglima Garang, Selangor
+            </span>
+          </div>
+
+          <div style="margin:auto 0;">
+            <div class="kicker reveal d1">CSP650 · PROJECT PROGRESS PRESENTATION (15 MINUTES)</div>
+            <h1 class="cover-title-project reveal d2">Development of Facilities Maintenance Management System (FMMS)</h1>
+            <p class="subtext reveal d3" style="margin-top:14px; color:#E2E8F0; max-width:660px; font-size:clamp(16px, 1.35vw, 21px);">
+              Web-Based Maintenance Platform with Dashboard Capability for <strong>AMKOR Technology Malaysia Sdn. Bhd.</strong>
+            </p>
+            <div class="reveal d3" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;">
+              <span class="pill-dark-chip gold">&#9733; NEW: 2-Role Simplification (Supervisor &amp; Engineer)</span>
+              <span class="pill-dark-chip gold">&#9733; UPDATED: Next.js + Supabase + Vercel</span>
+              <span class="pill-dark-chip">4 &#8594; 6 Tables · Live Prototype v2</span>
+            </div>
+          </div>
+
+          <div class="cover-meta-bar reveal d4" style="max-width:780px;">
+            <div class="cm-item">
+              <span class="cm-k">Presented By</span>
+              <span class="cm-v">Muhammad Daniel Farhan bin Ahmad Yunus · 2025119525</span>
+            </div>
+            <div class="cm-item">
+              <span class="cm-k">Programme</span>
+              <span class="cm-v">Bachelor of Information Systems (Hons.) Information Systems Engineering · UiTM</span>
+            </div>
+            <div class="cm-item">
+              <span class="cm-k">Project Supervisor</span>
+              <span class="cm-v">Madam Fauziah binti Ahmad</span>
+            </div>
+            <div class="cm-item">
+              <span class="cm-k">Presented To</span>
+              <span class="cm-v">Ts. Dr. Maslina Binti Abdul Aziz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 02 — 2. BACKGROUND OF STUDY & PROBLEM STATEMENT
+         ==================================================================== -->
+    <section class="slide theme-dark" data-theme="dark" data-title="02 · Background of Study"
+      data-notes="[1:00 – 2:30 · 1.5 MIN]&#10;&#10;Let us begin with the Background of Study and Problem Statement.&#10;&#10;AMKOR Technology Malaysia is a major semiconductor assembly and test plant operating 24 hours a day, 7 days a week across three shifts. Its Facilities Department manages hundreds of critical plant utility units — including Chillers, Cooling Towers, Air Compressors, Air Handling Units, Vacuum Pumps, Generators, and Scrubbers. As noted by Islam (2024), 30 to 45 percent of semiconductor plant downtime is caused by unplanned equipment failures, where even a single hour of downtime can cost thousands of ringgit.&#10;&#10;However, despite being a high-tech facility, maintenance tracking at AMKOR is still heavily manual — as illustrated on the right, staff still rely on physical control-room logbooks, paper breakdown forms, informal WhatsApp chats, and phone calls.&#10;&#10;From our interviews with AMKOR staff, this creates three clear pain points:&#10;First, there is no central history — technicians write on paper and supervisors re-type into Excel, causing double work and wasting 30 to 120 minutes just to dig up old repair records.&#10;Second, supervisors have no real-time visibility across shifts, so delays and preventive maintenance schedules are easily missed.&#10;And third, breakdown response slows down and audit trails remain incomplete.">
+      <div class="inner">
+        <div class="problem-grid">
+          <div>
+            <div class="kicker reveal d1">02 · BACKGROUND OF STUDY &amp; PROBLEM STATEMENT</div>
+            <h2 class="display reveal d2">24/7 Plant Operations,<br/>Tracked on Paper.</h2>
+            <p class="subtext reveal d3" style="margin-top:12px;">
+              AMKOR Facilities Department manages hundreds of critical utilities (Chiller, Cooling Tower, Air Compressor, Air Handling Unit, Vacuum Pump, Generator, Scrubber) — still relying on manual paper logs, Excel &amp; WhatsApp.
+            </p>
+
+            <div class="bg-stats reveal d3">
+              <div class="bg-stat alert">
+                <div class="bg-stat-n">30–120 mins</div>
+                <div class="bg-stat-l">Lost per breakdown digging through paper logs &amp; Excel files</div>
+                <div class="bg-stat-s">Stakeholder Interviews</div>
+              </div>
+              <div class="bg-stat alert">
+                <div class="bg-stat-n">30–45%</div>
+                <div class="bg-stat-l">Plant downtime caused by unplanned equipment failures</div>
+                <div class="bg-stat-s">Islam (2024) · Chapter 2</div>
+              </div>
+              <div class="bg-stat">
+                <div class="bg-stat-n">24/7</div>
+                <div class="bg-stat-l">Continuous 3-shift plant needing 1–3 seconds web access</div>
+                <div class="bg-stat-s">Stakeholder Interviews</div>
+              </div>
+            </div>
+
+            <div class="pain-list reveal d4" style="margin-top:18px; gap:12px;">
+              <div class="pain-item" style="padding:13px 18px;">
+                <span class="pain-n">01</span>
+                <span class="pain-t" style="font-size:17px;">No central history — paper logs re-typed into separate Excel files (double work)</span>
+              </div>
+              <div class="pain-item" style="padding:13px 18px;">
+                <span class="pain-n">02</span>
+                <span class="pain-t" style="font-size:17px;">Supervisors lack real-time visibility — delays &amp; preventive schedules often missed</span>
+              </div>
+              <div class="pain-item" style="padding:13px 18px;">
+                <span class="pain-n">03</span>
+                <span class="pain-t" style="font-size:17px;">Slow breakdown response time &amp; incomplete audit trails across shifts</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layered 3D Floating Cut-Out Collage -->
+          <div class="cutout-stage reveal d3" style="height:clamp(420px, 64vh, 580px);" aria-label="Layered manual maintenance artifacts">
+            <div class="cutout-card co-logbook">
+              <div class="co-tag">Physical Logbook · Control Room</div>
+              <div class="co-h">Shift 2 Handover Ledger</div>
+              <div class="co-rule"></div>
+              <div class="co-line">02:15 — Chiller #2 pressure drop in Bilik Loji. Handwritten; unsearchable.</div>
+            </div>
+
+            <div class="cutout-card co-form">
+              <div class="co-tag">Paper Breakdown Form · Office Binder</div>
+              <div class="co-h">Corrective Ticket #418</div>
+              <div class="co-rule"></div>
+              <div class="co-line">Air Handling Unit #4 vibration at Substation Utama. Re-typed manually into Excel later.</div>
+            </div>
+
+            <div class="cutout-card co-whatsapp">
+              <div class="co-tag">Informal WhatsApp Group · Unstructured</div>
+              <div class="co-h">"Cooling Tower #1 pump checked?"</div>
+              <div class="co-rule"></div>
+              <div class="co-line">Photos &amp; updates buried under daily shift messages. No formal closure.</div>
+            </div>
+
+            <div class="cutout-card co-call">
+              <div class="co-tag">Phone Call Follow-Up · Zero Audit Trail</div>
+              <div class="co-h">"Is Air Compressor #3 ready?"</div>
+              <div class="co-rule"></div>
+              <div class="co-line">Verbal status checks between Supervisor and on-site Engineer.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>FMMS · AMKOR Facilities Department · CSP650 · Proposal Chapter 1 Background &amp; Problem Statement</span>
+        <span>02 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 03 — 3. OBJECTIVES & SCOPES (PROPOSAL VERBATIM + CHAPTER 4 UPDATE)
+         ==================================================================== -->
+    <section class="slide theme-soft" data-theme="light" data-title="03 · Objectives & Scope"
+      data-notes="[2:30 – 3:45 · 1.25 MIN]&#10;&#10;To address these issues, our Project Aim is to develop a web-based Facilities Maintenance Management System that centralises maintenance records, provides real-time work order visibility, and replaces AMKOR's manual paper and Excel tracking.&#10;&#10;We have three clear objectives directly from our Proposal:&#10;Objective 1: To identify the requirements of the Facilities Maintenance Management System for AMKOR Technology Malaysia.&#10;Objective 2: To design the system with dashboard capability.&#10;And Objective 3: To develop the system with dashboard capability.&#10;&#10;On the right, our Organisational Scope focuses on AMKOR's Facilities Department in Kuala Langat; our Functional Scope covers the centralised database, real-time dashboard, maintenance history, preventive schedules, and one-click PDF/CSV reporting; and our Methodology Scope follows Modified Rapid Application Development up to the Construction phase — excluding factory Cutover and formal User Acceptance Testing.&#10;&#10;[HIGHLIGHT NEW UPDATE — POINT TO GOLD CARD 04]&#10;I would like to highlight a key Chapter 4 scope update in Card 4: after interviewing AMKOR staff, we simplified the user roles from 3 draft roles down to 2 real roles — Supervisor and Engineer — because engineers handle on-site repairs directly. We also scoped equipment strictly to the 7 Facilities utility categories, excluding Internet of Things sensors, Artificial Intelligence, and production-line machines.">
+      <div class="inner">
+        <div class="slide-top reveal d1">
+          <div>
+            <div class="kicker">03 · AIM, PROJECT OBJECTIVES &amp; SCOPE</div>
+            <h2 class="display">Proposal Objectives &amp; Scope Update.</h2>
+          </div>
+          <span class="update-pill">&#9733; NEW UPDATE · 3 &#8594; 2 ROLES (CHAPTER 4)</span>
+        </div>
+
+        <div class="obj-scope-layout">
+          <aside class="aim-panel reveal d2">
+            <div>
+              <div class="kicker" style="color:#7CC0FF; margin-bottom:10px;">PROJECT AIM &amp; OBJECTIVES (PROPOSAL CHAPTER 1)</div>
+              <div class="aim-box" style="font-size:14.5px;">
+                <strong style="color:#FFFFFF;">Aim:</strong> To develop a Facilities Maintenance Management System (FMMS) for AMKOR Technology Malaysia Sdn. Bhd. that centralises maintenance records, provides real-time visibility of work order status, and replaces the current manual paper-based and Excel-based maintenance tracking system.
+              </div>
+            </div>
+
+            <div class="ro-stack">
+              <div class="ro-row" style="grid-template-columns: 98px 1fr; font-size:14.5px; padding:14px 16px;">
+                <span class="ro-tag">Objective 1</span>
+                <span>To <strong>identify requirements</strong> of Facilities Maintenance Management System for AMKOR Technology Malaysia Sdn. Bhd.</span>
+              </div>
+              <div class="ro-row" style="grid-template-columns: 98px 1fr; font-size:14.5px; padding:14px 16px;">
+                <span class="ro-tag">Objective 2</span>
+                <span>To <strong>design</strong> Facilities Maintenance Management System with dashboard capability.</span>
+              </div>
+              <div class="ro-row" style="grid-template-columns: 98px 1fr; font-size:14.5px; padding:14px 16px;">
+                <span class="ro-tag">Objective 3</span>
+                <span>To <strong>develop</strong> Facilities Maintenance Management System with dashboard capability.</span>
+              </div>
+            </div>
+
+            <div style="font-family:var(--font-mono); font-size:11px; color:#94A3B8; border-top:1px solid rgba(255,255,255,0.14); padding-top:10px;">
+              Objective 1 &#8594; Analysis · Objective 2 &#8594; User Design · Objective 3 &#8594; Construction
+            </div>
+          </aside>
+
+          <div class="scope-2x2 reveal d3">
+            <article class="sc-card">
+              <div>
+                <div class="sc-top">
+                  <span class="sc-k">01 · Organisational Scope</span>
+                  <span class="tag-sm slate">Proposal Chapter 1</span>
+                </div>
+                <h3 class="sc-h">AMKOR Facilities Department</h3>
+                <p class="sc-p" style="font-size:14px;">Facilities Department of <strong>AMKOR Technology Malaysia Sdn. Bhd.</strong> (Kuala Langat, Selangor) — 24/7 semiconductor assembly and test facility managing hundreds of critical facilities equipment units.</p>
+              </div>
+              <div class="sc-foot">Target environment: 24/7, 3-shift plant utilities</div>
+            </article>
+
+            <article class="sc-card">
+              <div>
+                <div class="sc-top">
+                  <span class="sc-k">02 · Functional Scope</span>
+                  <span class="tag-sm blue">Proposal Chapter 1</span>
+                </div>
+                <h3 class="sc-h">Core System Capabilities</h3>
+                <p class="sc-p" style="font-size:14px;"><strong>1.</strong> Centralised database for maintenance records, equipment information &amp; work orders.<br/><strong>2.</strong> Real-time monitoring dashboard for Supervisors &amp; Engineers.<br/><strong>3.</strong> Equipment maintenance history tracking, preventive schedules &amp; PDF/CSV export.</p>
+              </div>
+              <div class="sc-foot">One-click single-file PDF and CSV reporting</div>
+            </article>
+
+            <article class="sc-card">
+              <div>
+                <div class="sc-top">
+                  <span class="sc-k">03 · Methodology Scope</span>
+                  <span class="tag-sm green">Iterative Model</span>
+                </div>
+                <h3 class="sc-h">Rapid Application Development to Construction</h3>
+                <p class="sc-p" style="font-size:14px;">Follows <strong>Modified Rapid Application Development</strong> from Knowledge Acquisition and Requirements Analysis through iterative User Design (Prototype v1 &amp; Prototype v2) up to the <strong>Construction phase</strong>.</p>
+              </div>
+              <div class="sc-foot">Cutover &amp; formal User Acceptance Testing excluded</div>
+            </article>
+
+            <article class="sc-card updated">
+              <div>
+                <div class="sc-top">
+                  <span class="sc-k">04 · Interview-Driven Update</span>
+                  <span class="tag-sm amber">&#9733; NEW · CHAPTER 4</span>
+                </div>
+                <h3 class="sc-h">2 Roles &amp; Facilities Utilities Only</h3>
+                <p class="sc-p" style="font-size:14px;">Refined 3 draft roles &#8594; <strong>2 roles (Supervisor &amp; Engineer)</strong>. Scoped strictly to <strong>7 Facilities utilities</strong> (Chiller, Cooling Tower, Air Compressor, Air Handling Unit, Vacuum Pump, Generator, Scrubber). Excludes Internet of Things sensors, Artificial Intelligence, inventory &amp; production machines.</p>
+              </div>
+              <div class="sc-foot">No public self-registration · In-app alerts only</div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>FMMS · AMKOR Facilities Department · CSP650 · Proposal Chapter 1 + Chapter 4 Scope Update</span>
+        <span>03 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 04 — 5. LITERATURE REVIEW TABLE (1 OF 2)
+         ==================================================================== -->
+    <section class="slide theme-light" data-theme="light" data-title="04 · Literature Review Table (1/2)"
+      data-notes="[3:45 – 5:00 · 1.25 MIN]&#10;&#10;Moving to Chapter 2, Slides 4 and 5 summarise our Literature Review across six core studies.&#10;&#10;First, Enchev et al. (2025) developed a three-layer web-based maintenance system called eShipMND with a centralised database, role-based access control, and a dashboard showing Key Performance Indicators. This directly validates replacing paper logs with a centralised web platform.&#10;&#10;Second, Mercado et al. (2025) built a semiconductor monitoring dashboard with 1.4-second alert latency and three-colour visual indicators. We directly adopted this colour-coding standard across our entire FMMS dashboard: Green for completed on time, Yellow or Amber for in progress approaching the deadline, and Red for overdue tasks.&#10;&#10;Third, Gananjaya et al. (2024) demonstrated the effectiveness of Rapid Application Development with iterative user feedback, achieving an 86.49 percent satisfaction score. Together with Shaker et al. (2023), this justifies choosing Rapid Application Development over rigid Waterfall or team-heavy Agile for an individual Final Year Project.">
+      <div class="inner">
+        <div class="slide-top reveal d1">
+          <div>
+            <div class="kicker">04 · LITERATURE REVIEW TABLE (1 OF 2)</div>
+            <h2 class="display">Web Maintenance, Dashboard &amp; Methodology Studies.</h2>
+          </div>
+          <span class="pill-blue">Proposal Slides 7–8 &amp; Chapter 2</span>
+        </div>
+
+        <div class="tbl-card reveal d2" style="flex:1; margin-top:14px;">
+          <table class="ed-table" style="height:100%;">
+            <thead>
+              <tr>
+                <th style="width:26%;">Name of Paper</th>
+                <th style="width:21%;">Paper Area</th>
+                <th style="width:38%;">Summary &amp; Relevance to AMKOR FMMS</th>
+                <th class="sel" style="width:15%;">References</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Web-Based System for Condition Monitoring and Maintenance Management in Marine Engineering</strong></td>
+                <td><span class="tag-sm green" style="margin-bottom:6px;">Web System</span><br/>Web-Based System with Centralised Maintenance Records &amp; Dashboard</td>
+                <td>
+                  <ul class="tbl-ul">
+                    <li>Developed 3-layer web system (<em>eShipMND</em>) with centralised database &amp; dashboard visualization.</li>
+                    <li>Dashboard shows Key Performance Indicators, Role-Based Access Control &amp; upcoming maintenance tasks replacing paper logs.</li>
+                    <li><strong>Relevance:</strong> Directly supports FMMS centralised database &amp; dashboard integration.</li>
+                  </ul>
+                </td>
+                <td class="sel">Enchev, G. et al.<br/><strong>(2025)</strong><br/><span style="font-size:11.5px; font-weight:400;">IEEE Conference</span></td>
+              </tr>
+              <tr>
+                <td><strong>Development of Industrial Machine Temperature Monitoring System for Semiconductor Company A</strong></td>
+                <td><span class="tag-sm amber" style="margin-bottom:6px;">Dashboard Design</span><br/>Internet of Things Monitoring with Web Dashboard &amp; Colour-Coded Indicators</td>
+                <td>
+                  <ul class="tbl-ul">
+                    <li>Developed web dashboard with colour-coded indicators (<strong>Green, Orange/Amber, Red</strong>).</li>
+                    <li>Achieved <strong>1.4 seconds alert latency</strong> for real-time status monitoring across user roles.</li>
+                    <li><strong>Relevance:</strong> Directly guides FMMS status colour-coding (Completed, Approaching Due, Overdue).</li>
+                  </ul>
+                </td>
+                <td class="sel">Mercado, M. A. T. et al.<br/><strong>(2025)</strong><br/><span style="font-size:11.5px; font-weight:400;">IEEE Conference</span></td>
+              </tr>
+              <tr>
+                <td><strong>"A Lone Burglar" Stealth Game Development Using Rapid Application Development</strong></td>
+                <td><span class="tag-sm blue" style="margin-bottom:6px;">Methodology</span><br/>Rapid Application Development</td>
+                <td>
+                  <ul class="tbl-ul">
+                    <li>Applied 4-phase Rapid Application Development (Requirements Analysis, User Design, Construction, Cutover).</li>
+                    <li>Proved iterative prototyping effectiveness with <strong>86.49% User Acceptance Testing score</strong>.</li>
+                    <li><strong>Relevance:</strong> Base model adapted into FMMS Modified Rapid Application Development (justified over Waterfall &amp; Agile by Shaker et al., 2023).</li>
+                  </ul>
+                </td>
+                <td class="sel">Gananjaya, I. et al.<br/><strong>(2024)</strong><br/><span style="font-size:11.5px; font-weight:400;">IEEE Conference</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout-strip">
+            <strong>Adopted Dashboard Colour-Coding (Chapter 2 · Mercado et al., 2025):</strong>
+            <span class="tag-sm green">Green · Completed on time</span>
+            <span class="tag-sm amber">Yellow / Amber · In Progress, approaching due</span>
+            <span class="tag-sm red">Red · Overdue</span>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>FMMS · AMKOR Facilities Department · CSP650 · Chapter 2 Literature Review (1 of 2)</span>
+        <span>04 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 05 — 5. LITERATURE REVIEW TABLE (2 OF 2)
+         ==================================================================== -->
+    <section class="slide theme-soft" data-theme="light" data-title="05 · Literature Review Table (2/2)"
+      data-notes="[5:00 – 6:15 · 1.25 MIN]&#10;&#10;Continuing our Literature Review on Slide 5, we examined three more recent semiconductor and facilities studies:&#10;&#10;Islam (2024) proposed an Internet of Things and Machine Learning predictive maintenance framework achieving 87 percent failure accuracy and 64 percent downtime reduction — however, it requires expensive physical sensor infrastructure that is beyond a practical student project scope.&#10;&#10;Similarly, Lee et al. (2026) used Cumulative Degradation Time and Machine Learning models for semiconductor test boards, and Le et al. (2026) classified 29 facility electrical appliances using voltage-current signatures — both are strong in analytics, but neither manages day-to-day maintenance work orders, preventive schedules, or audit exports.&#10;&#10;Therefore, our Research Gap is very clear: AMKOR Facilities needs a practical, zero-sensor web-based maintenance system that unites Corrective Work Orders, Preventive Maintenance Schedules, reversible audit trails, and one-click PDF and CSV reporting without requiring costly hardware sensors.">
+      <div class="inner">
+        <div class="slide-top reveal d1">
+          <div>
+            <div class="kicker">05 · LITERATURE REVIEW TABLE (2 OF 2)</div>
+            <h2 class="display">Semiconductor Maintenance &amp; Research Gap.</h2>
+          </div>
+          <span class="pill-blue">Chapter 2 · Related Studies &amp; Gap</span>
+        </div>
+
+        <div class="tbl-card reveal d2" style="flex:1; margin-top:14px;">
+          <table class="ed-table" style="height:100%;">
+            <thead>
+              <tr>
+                <th style="width:26%;">Name of Paper</th>
+                <th style="width:21%;">Paper Area</th>
+                <th style="width:38%;">Summary &amp; Gap Identification</th>
+                <th class="sel" style="width:15%;">References</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Enhancing U.S. Semiconductor Sovereignty: A Predictive Maintenance Framework for Minimizing Industrial Downtime</strong></td>
+                <td><span class="tag-sm amber" style="margin-bottom:6px;">Predictive Maintenance</span><br/>Performance Metrics &amp; Overall Equipment Effectiveness Tracking</td>
+                <td>
+                  <ul class="tbl-ul">
+                    <li>Internet of Things &amp; Machine Learning framework achieving <strong>87% failure accuracy</strong> &amp; <strong>64% downtime reduction</strong>.</li>
+                    <li>Highlights that 30–45% of semiconductor plant downtime stems from unplanned failures.</li>
+                    <li><strong>Gap:</strong> Requires costly Internet of Things sensor infrastructure beyond practical student project scope.</li>
+                  </ul>
+                </td>
+                <td class="sel">Islam, S. M. M.<br/><strong>(2024)</strong><br/><span style="font-size:11.5px; font-weight:400;">Acta Scientiae</span></td>
+              </tr>
+              <tr>
+                <td><strong>Thermal Degradation Diagnosis of Automated Test Equipment Driver Boards Using Cumulative Degradation Time</strong></td>
+                <td><span class="tag-sm slate" style="margin-bottom:6px;">Automated Alerts</span><br/>Automated Alert System Using Cumulative Degradation Time</td>
+                <td>
+                  <ul class="tbl-ul">
+                    <li>Proposed Cumulative Degradation Time framework with Decision Tree &amp; Random Forest alert thresholds.</li>
+                    <li>Achieved high anomaly detection accuracy on semiconductor test equipment boards.</li>
+                    <li><strong>Gap:</strong> Requires extensive historical sensor datasets; does not track Facilities work orders.</li>
+                  </ul>
+                </td>
+                <td class="sel">Lee, H. et al.<br/><strong>(2026)</strong><br/><span style="font-size:11.5px; font-weight:400;">Electronics</span></td>
+              </tr>
+              <tr>
+                <td><strong>Automating Appliance Verification in Facilities Management Using Denoised Voltage-Current Feature Extraction</strong></td>
+                <td><span class="tag-sm slate" style="margin-bottom:6px;">Facilities Systems</span><br/>Facilities Equipment Verification &amp; Classification</td>
+                <td>
+                  <ul class="tbl-ul">
+                    <li>Classified <strong>29 facility appliance types</strong> automatically using denoised voltage-current signatures.</li>
+                    <li>Demonstrated digital tracking value in modern facilities management (likewise Zhu, 2026 Digital Twin).</li>
+                    <li><strong>Gap:</strong> Focuses on electrical verification — lacks work order lifecycle, preventive schedules &amp; audit export.</li>
+                  </ul>
+                </td>
+                <td class="sel">Le, S. et al.<br/><strong>(2026)</strong><br/><span style="font-size:11.5px; font-weight:400;">Journal of Industrial Info.</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout-strip">
+            <span class="tag-sm amber" style="font-size:10.5px;">RESEARCH GAP ADDRESSED</span>
+            <span>Most semiconductor studies rely on costly Internet of Things, Machine Learning, or Virtual Reality hardware. <strong>AMKOR FMMS</strong> delivers a practical, <strong>zero-sensor web-based maintenance system</strong> uniting <strong>Corrective Work Orders + Preventive Maintenance Schedules</strong>, reversible audit trails &amp; <strong>one-click PDF/CSV</strong> reporting.</span>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>FMMS · AMKOR Facilities Department · CSP650 · Chapter 2 Literature Review (2 of 2)</span>
+        <span>05 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 06 — 6. RESEARCH METHODOLOGY (1 OF 2): RAD ADAPTATION DIAGRAMS
+         ==================================================================== -->
+    <section class="slide theme-blue" data-theme="blue" data-title="06 · Methodology — Modified Rapid Application Development"
+      data-notes="[6:15 – 7:30 · 1.25 MIN]&#10;&#10;Next, let us look at how we adapted our Research Methodology in Chapter 3.&#10;&#10;On the left is the standard Rapid Application Development model by Gananjaya et al. (2024), which starts directly at Requirement Analysis and ends with Cutover.&#10;&#10;On the right is our Modified Rapid Application Development methodology (Figure 3.1). We made two deliberate modifications to suit an academic Final Year Project:&#10;First, we added Knowledge Acquisition at Phase 1 so we could formally complete our literature review, AMKOR background study, and problem framing before gathering requirements.&#10;Second, we kept the iterative User Design loop — Prototype, Test, and Refine — across two full iterations (Prototype v1 and Prototype v2), and ended at the Construction phase, explicitly excluding factory Cutover and formal User Acceptance Testing.&#10;&#10;[ACTION: Click either diagram if examiner asks to zoom in.]">
+      <div class="inner">
+        <div class="slide-top reveal d1">
+          <div>
+            <div class="kicker">06 · RESEARCH METHODOLOGY (1 OF 2) · METHODOLOGY ADAPTATION</div>
+            <h2 class="display">Gananjaya et al. (2024) &#8594; Modified Rapid Application Development.</h2>
+          </div>
+          <span class="update-pill">&#9733; UPDATED · 2 ITERATIONS (CUTOVER EXCLUDED)</span>
+        </div>
+
+        <div class="rad-compare reveal d2">
+          <article class="rad-card">
+            <div class="tbl-head" style="margin-bottom:0;">
+              <span class="tbl-title">Before · Standard Rapid Application Development (Gananjaya et al., 2024)</span>
+              <span class="tag-sm red">Figure 2.2</span>
+            </div>
+            <div class="rad-img-box" data-zoom="assets/rad-gananjaya-before.png"
+              data-cap="Figure 2.2: Rapid Application Development Methodology (Gananjaya et al., 2024)">
+              <img src="assets/rad-gananjaya-before.png" alt="Standard Rapid Application Development Methodology by Gananjaya et al. 2024" />
+            </div>
+            <ul class="rad-pts">
+              <li>Starts directly at <strong>Requirement Analysis</strong> without a Knowledge Acquisition &amp; literature phase.</li>
+              <li>Ends with full factory <strong>Cutover</strong> &amp; formal User Acceptance Testing, which lie outside Final Year Project scope.</li>
+            </ul>
+          </article>
+
+          <div class="rad-arrow" aria-hidden="true">&#8250;&#8250;&#8250;</div>
+
+          <article class="rad-card after">
+            <div class="tbl-head" style="margin-bottom:0;">
+              <span class="tbl-title">After · Modified Rapid Application Development for FMMS (Figure 3.1)</span>
+              <span class="tag-sm green">Adopted</span>
+            </div>
+            <div class="rad-img-box" data-zoom="assets/rad-modified-after.png"
+              data-cap="Figure 3.1: Modified Rapid Application Development Methodology for AMKOR FMMS">
+              <img src="assets/rad-modified-after.png" alt="Modified Rapid Application Development Methodology Figure 3.1" />
+            </div>
+            <ul class="rad-pts">
+              <li><strong>Added Knowledge Acquisition</strong> at Phase 1 for literature review &amp; AMKOR problem framing.</li>
+              <li>Executes <strong>2 User Design iterations (Prototype v1 &#8594; Prototype v2)</strong>, ending at <strong>Construction</strong>.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="chevron-mini reveal d3">
+          <div class="cm-step"><span>01 Knowledge</span><span>&#10003; DONE</span></div>
+          <div class="cm-step"><span>02 Analysis</span><span>&#10003; DONE</span></div>
+          <div class="cm-step"><span>03 Prototype v1 &amp; v2</span><span>&#10003; DONE</span></div>
+          <div class="cm-step now"><span>04 Construction</span><span>NOW</span></div>
+          <div class="cm-step"><span>05 Final Showcase</span><span>JAN 2027</span></div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>FMMS · AMKOR Facilities Department · CSP650 · Click either diagram to inspect full-screen</span>
+        <span>06 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 07 — 6. RESEARCH METHODOLOGY TABLE (VERTICAL LISTS · TABLE 3.1)
+         ==================================================================== -->
+    <section class="slide theme-light" data-theme="light" data-title="07 · Research Methodology Table (Table 3.1)"
+      data-notes="[7:30 – 8:45 · 1.25 MIN]&#10;&#10;Slide 7 presents Table 3.1 from Chapter 3, mapping every phase directly to its activities, tools, deliverables, and Project Objectives.&#10;&#10;Knowledge Acquisition established our Proposal Chapters 1 to 3.&#10;Requirements Analysis achieved Objective 1 through structured AMKOR interviews, our Use Case Diagram, and the Software Requirements Specification.&#10;Then, Phase 3 User Design achieved Objective 2 across two rounds: Iteration 1 designed and tested Prototype v1, while Iteration 2 refined the architecture and wireframes into Prototype v2.&#10;Finally, Construction achieves Objective 3 by developing the operational database, front-end and back-end logic, interactive dashboard, and reporting module.&#10;&#10;[HIGHLIGHT MAJOR STACK UPDATE — POINT TO TOP GOLD BADGE & BOTTOM ROW]&#10;I would like to emphasize one key update since my Proposal: we upgraded the implementation stack from the earlier draft of PHP, MySQL, and XAMPP to a modern single-codebase stack — Next.js with TypeScript, Tailwind CSS, Supabase PostgreSQL, jsPDF for single-file PDF generation, and Vercel Cloud Hosting — giving AMKOR 1-to-3 second loading speed, built-in Row Level Security, and 24/7 cloud accessibility.">
+      <div class="inner">
+        <div class="slide-top reveal d1">
+          <div>
+            <div class="kicker">07 · RESEARCH METHODOLOGY (2 OF 2) · CHAPTER 3 TABLE 3.1</div>
+            <h2 class="display" style="font-size:clamp(30px, 3.4vw, 48px);">Table 3.1: Project Methodology.</h2>
+          </div>
+          <span class="update-pill">&#9733; UPDATED STACK · NEXT.JS + SUPABASE + VERCEL</span>
+        </div>
+
+        <div class="tbl-card reveal d2" style="flex:1; margin-top:10px; padding:10px 12px;">
+          <table class="ed-table t31" style="height:100%;">
+            <thead>
+              <tr>
+                <th style="width:13%;">Phase</th>
+                <th style="width:31%;">Activities</th>
+                <th style="width:18%;">Tools / Techniques</th>
+                <th style="width:23%;">Deliverables</th>
+                <th class="sel" style="width:15%;">Objectives</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Knowledge Acquisition</strong></td>
+                <td>
+                  <ol class="tbl-ol">
+                    <li>Identify project area, topic &amp; study background</li>
+                    <li>Review existing maintenance system literature</li>
+                    <li>Identify problem statement</li>
+                    <li>Prepare Chapter 1, Chapter 2 &amp; Chapter 3</li>
+                  </ol>
+                </td>
+                <td>
+                  <ul class="tbl-ul">
+                    <li>Google Scholar &amp; Scopus</li>
+                    <li>UiTM Library</li>
+                    <li>draw.io</li>
+                    <li>Microsoft Word &amp; Google Docs</li>
+                  </ul>
+                </td>
+                <td>
+                  <ol class="tbl-ol">
+                    <li>Project title &amp; scope</li>
+                    <li>Summarised literature from journals</li>
+                    <li>Problem statement identified</li>
+                    <li>Chapter 1, Chapter 2 &amp; Chapter 3</li>
+                  </ol>
+                </td>
+                <td class="sel" style="text-align:center;"><span class="tag-sm slate">Foundational</span></td>
+              </tr>
+              <tr>
+                <td><strong>Requirements Analysis</strong></td>
+                <td>
+                  <ol class="tbl-ol">
+                    <li>Prepare interview questions &amp; conduct interviews</li>
+                    <li>Collect documents &amp; identify requirements</li>
+                    <li>Provide Use Case diagram</li>
+                    <li>Prepare Software Requirements Specification</li>
+                  </ol>
+                </td>
+                <td>
+                  <ul class="tbl-ul">
+                    <li>Structured interview</li>
+                    <li>Document analysis</li>
+                    <li>draw.io</li>
+                    <li>Google Docs</li>
+                  </ul>
+                </td>
+                <td>
+                  <ol class="tbl-ol">
+                    <li>Interview transcripts &amp; requirements list</li>
+                    <li>Use Case diagram &amp; description</li>
+                    <li>Activity diagram</li>
+                    <li><strong>Software Requirements Specification</strong></li>
+                  </ol>
+                </td>
+                <td class="sel"><span class="tag-sm green" style="margin-bottom:3px;">Objective 1</span><br/>Identify requirements for FMMS</td>
+              </tr>
+              <tr>
+                <td><strong>Iteration 1:</strong><br/>User Design</td>
+                <td>
+                  <ol class="tbl-ol">
+                    <li>Design system architecture &amp; Domain Class Diagram</li>
+                    <li>Design interface wireframes &amp; develop Prototype v1</li>
+                    <li>Test Prototype v1 with users &amp; gather feedback</li>
+                    <li>Refine Prototype v1 &amp; prepare Design Document</li>
+                  </ol>
+                </td>
+                <td>
+                  <ul class="tbl-ul">
+                    <li>Google Antigravity IDE</li>
+                    <li>draw.io</li>
+                    <li>Next.js (TypeScript)</li>
+                    <li>Tailwind CSS</li>
+                  </ul>
+                </td>
+                <td>
+                  <ol class="tbl-ol">
+                    <li>System architecture &amp; interface prototypes</li>
+                    <li>Prototype v1 &amp; user feedback summary</li>
+                    <li>Refined Prototype v1</li>
+                    <li>Software Design Document</li>
+                  </ol>
+                </td>
+                <td class="sel"><span class="tag-sm amber" style="margin-bottom:3px;">Objective 2</span><br/>Design FMMS with dashboard capability</td>
+              </tr>
+              <tr>
+                <td><strong>Iteration 2:</strong><br/>User Design</td>
+                <td>
+                  <ol class="tbl-ol">
+                    <li>Refine system architecture &amp; Domain Class Diagram</li>
+                    <li>Refine interface wireframes &amp; develop Prototype v2</li>
+                    <li>Test Prototype v2 with users &amp; gather feedback</li>
+                    <li>Refine Prototype v2 &amp; update Design Document</li>
+                  </ol>
+                </td>
+                <td>
+                  <ul class="tbl-ul">
+                    <li>Google Antigravity IDE</li>
+                    <li>draw.io</li>
+                    <li>Next.js (TypeScript)</li>
+                    <li>Tailwind CSS</li>
+                  </ul>
+                </td>
+                <td>
+                  <ol class="tbl-ol">
+                    <li>Refined architecture &amp; interface prototypes</li>
+                    <li>Prototype v2 &amp; user feedback summary</li>
+                    <li>Refined Prototype v2</li>
+                    <li>Updated Software Design Document</li>
+                  </ol>
+                </td>
+                <td class="sel"><span class="tag-sm amber" style="margin-bottom:3px;">Objective 2</span><br/>Design FMMS with dashboard capability</td>
+              </tr>
+              <tr>
+                <td><strong>Construction</strong></td>
+                <td>
+                  <ol class="tbl-ol">
+                    <li>Develop the centralised database</li>
+                    <li>Develop front-end interfaces</li>
+                    <li>Develop back-end logic</li>
+                    <li>Develop the dashboard &amp; reporting module</li>
+                  </ol>
+                </td>
+                <td>
+                  <ul class="tbl-ul">
+                    <li>Google Antigravity IDE</li>
+                    <li><strong>Next.js &amp; Supabase (PostgreSQL)</strong></li>
+                    <li><strong>Vercel Hosting</strong></li>
+                    <li><strong>jsPDF &amp; jspdf-autotable</strong></li>
+                  </ul>
+                </td>
+                <td>
+                  <ol class="tbl-ol">
+                    <li>Functional database &amp; front-end/back-end</li>
+                    <li>Working dashboard module</li>
+                    <li>PDF &amp; CSV reports</li>
+                    <li><strong>Deployed web system</strong></li>
+                  </ol>
+                </td>
+                <td class="sel"><span class="tag-sm green" style="margin-bottom:3px;">Objective 3</span><br/>Develop FMMS with dashboard capability</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>FMMS · AMKOR Facilities Department · CSP650 · Aligned with Chapter 3 Table 3.1 (Cutover Excluded)</span>
+        <span>07 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 08 — 7. CHAPTER 4 FINDINGS (1 OF 2): INTERVIEWS & USE CASE DIAGRAM
+         ==================================================================== -->
+    <section class="slide theme-soft" data-theme="light" data-title="08 · Chapter 4 Findings — Use Case Diagram"
+      data-notes="[8:45 – 10:15 · 1.5 MIN]&#10;&#10;Now we move into our Chapter 4 Findings.&#10;&#10;We conducted Preliminary and Structured Interviews with a 30-year veteran from the AMKOR Facilities Department. Several crucial operational requirements emerged from those sessions:&#10;First, there is no public self-registration — only the Supervisor creates user accounts.&#10;Second, work orders use 3 statuses — Pending, In Progress, and Completed — and staff must be allowed to revert a status back if an issue recurs, provided they enter a mandatory reason that is automatically logged in the audit trail.&#10;Third, uploading a breakdown photo on-site must be optional so engineers are never blocked from submitting a report.&#10;And fourth, notifications should be in-app only, replacing messy WhatsApp chats.&#10;&#10;Using 4-step thematic coding, we mapped all interview findings into 11 Functional Requirements and 4 Non-Functional Requirements, which translate cleanly into the 2-Actor, 7-Use-Case Diagram shown on the right.&#10;As you can see, the Supervisor has access to all 7 Use Cases — including managing users, equipment, and preventive schedules — while the Engineer is strictly scoped to Log In, Manage Work Orders, View Notifications, and their own Dashboard view.&#10;&#10;[ACTION: Click the Use Case Diagram to zoom full-screen if Ts. Dr. Maslina wants to inspect the relationships.]">
+      <div class="inner">
+        <div class="slide-top reveal d1">
+          <div>
+            <div class="kicker">08 · CHAPTER 4 FINDINGS (1 OF 2) · REQUIREMENTS &amp; USE CASE</div>
+            <h2 class="display">Interviews &#8594; 2-Actor Use Case Model.</h2>
+          </div>
+          <span class="update-pill">&#9733; NEW FINDING · 2 ACTORS · 7 USE CASES</span>
+        </div>
+
+        <div class="uc-layout">
+          <div class="uc-col reveal d2">
+            <div class="uc-box" style="flex:1;">
+              <div class="sc-top" style="margin-bottom:6px;">
+                <h3 style="font-size:17px;">1. AMKOR Stakeholder Interviews (Preliminary &amp; Structured)</h3>
+                <span class="tag-sm amber">30-Year Veteran</span>
+              </div>
+              <p style="font-size:14px;">Validated paper/Excel double work, <strong>2-role plant reality</strong> (Supervisor + merged Engineer/Technician), flexible <strong>3-status revert with mandatory audit reason</strong>, optional breakdown photo upload, and <strong>in-app notifications only</strong> (no WhatsApp or SMS).</p>
+            </div>
+
+            <div class="uc-box" style="flex:1;">
+              <div class="sc-top" style="margin-bottom:6px;">
+                <h3 style="font-size:17px;">2. Traceable Requirements (11 Functional + 4 Non-Functional)</h3>
+                <span class="tag-sm green">Specification Synced</span>
+              </div>
+              <p style="font-size:14px;">Derived via 4-step thematic coding (<em>Keyword Extraction &#8594; Interview Traceability &#8594; Requirement Classification &#8594; Stakeholder Validation</em>). No public self-registration; 1–3 seconds mobile/desktop load; 7 Facilities utilities only.</p>
+            </div>
+
+            <div class="uc-dark" style="padding:18px 20px;">
+              <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.12em; color:#7CC0FF; text-transform:uppercase; font-weight:700;">
+                FINAL USE CASE SCOPE (CHAPTER 4 TABLES 4.6 &amp; 4.7)
+              </div>
+              <div class="uc-grid-7" style="font-size:13.5px; gap:8px 14px; margin-top:10px;">
+                <div><span class="uc-code">Use Case 1</span>Log In (Role Access Gate)</div>
+                <div><span class="uc-code">Use Case 2</span>Manage Users (Supervisor)</div>
+                <div><span class="uc-code">Use Case 3</span>Manage Equipment (Supervisor)</div>
+                <div><span class="uc-code">Use Case 4</span>Manage Work Orders</div>
+                <div><span class="uc-code">Use Case 5</span>Manage Preventive Schedule</div>
+                <div><span class="uc-code">Use Case 6</span>View Notifications</div>
+                <div class="uc-span2"><span class="uc-code">Use Case 7</span>View Dashboard &amp; Reports (Combined View + Search/Filter + PDF/CSV Export)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uc-diagram-card reveal d3">
+            <div class="tbl-head" style="margin-bottom:0;">
+              <span class="tbl-title">Final Use Case Diagram (Chapter 4 / Specification Figure 3.1.1)</span>
+              <span class="tag-sm blue">Click diagram to zoom</span>
+            </div>
+            <div class="uc-diagram-frame" data-zoom="assets/use-case-diagram.png"
+              data-cap="Final Use Case Diagram — 2 Actors (Supervisor, Engineer) &amp; 7 Use Cases">
+              <img src="assets/use-case-diagram.png" alt="AMKOR FMMS Final Use Case Diagram (2 Actors, 7 Use Cases)" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>FMMS · AMKOR Facilities Department · CSP650 · Supervisor: all 7 Use Cases · Engineer: Use Cases 1, 4, 6 &amp; own Dashboard</span>
+        <span>08 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 09 — 7. CHAPTER 4 FINDINGS (2 OF 2): CLEAN v1 -> v2 EVOLUTION
+         ==================================================================== -->
+    <section class="slide theme-light" data-theme="light" data-title="09 · Chapter 4 Findings — Prototype v1 to v2"
+      data-notes="[10:15 – 11:30 · 1.25 MIN]&#10;&#10;Slide 9 shows our key technical finding during Phase 3 User Design — specifically how AMKOR stakeholder feedback upgraded Prototype v1 into Prototype v2 in three simple steps.&#10;&#10;In Step 1, Iteration 1 built Prototype v1 using 4 core database tables: profiles, equipment, work_orders, and status_history. During review, 6 out of 7 functional criteria passed.&#10;&#10;In Step 2, AMKOR staff requested five important automation additions for Iteration 2: a dedicated Preventive Maintenance scheduler, automated in-app due-date alerts (1 day before and on the due day), a combined Corrective and Preventive dashboard, search and priority filtering, and one-click PDF and CSV export.&#10;&#10;In Step 3, Prototype v2 upgraded the architecture and expanded our PostgreSQL database from 4 to 6 core tables by adding pm_schedules and notifications, protected by Supabase Row Level Security so engineers can only view their own assigned tasks.&#10;&#10;[ACTION: Point to Figure 4.9a and Figure 4.9b on the right — click either diagram to zoom if requested.]">
+      <div class="inner">
+        <div class="slide-top reveal d1">
+          <div>
+            <div class="kicker">09 · CHAPTER 4 FINDINGS (2 OF 2) · PROTOTYPE EVOLUTION</div>
+            <h2 class="display">How Feedback Upgraded v1 &#8594; v2.</h2>
+          </div>
+          <span class="update-pill">&#9733; NEW FINDING · 4 &#8594; 6 DATABASE TABLES</span>
+        </div>
+
+        <div class="evo2-grid">
+          <div class="evo2-left reveal d2">
+            <article class="evo2-box">
+              <div class="sc-top">
+                <span class="sc-k">STEP 1 · ITERATION 1 RESULT</span>
+                <span class="tag-sm green">6 / 7 Criteria Passed</span>
+              </div>
+              <h3>Prototype v1 Built 4 Core Tables</h3>
+              <p>Validated login, role access, equipment list, work orders, flexible 3-status revert &amp; audit trail on 4 Supabase tables:</p>
+              <div class="chip-row">
+                <span class="tbl-chip">1. profiles</span>
+                <span class="tbl-chip">2. equipment</span>
+                <span class="tbl-chip">3. work_orders</span>
+                <span class="tbl-chip">4. status_history</span>
+              </div>
+            </article>
+
+            <article class="evo2-box highlight">
+              <div class="sc-top">
+                <span class="sc-k" style="color:#92400E;">STEP 2 · AMKOR FEEDBACK REQUESTS</span>
+                <span class="tag-sm amber">&#9733; 5 New Modules</span>
+              </div>
+              <h3>What Staff Requested for Iteration 2</h3>
+              <p><strong>(1)</strong> Dedicated Preventive Maintenance scheduler, <strong>(2)</strong> In-app due-date alerts (1 day before + due day), <strong>(3)</strong> Combined Corrective + Preventive dashboard, <strong>(4)</strong> Search &amp; filter, and <strong>(5)</strong> One-click PDF/CSV export.</p>
+            </article>
+
+            <article class="evo2-box navy">
+              <div class="sc-top">
+                <span class="sc-k" style="color:#7CC0FF;">STEP 3 · PROTOTYPE v2 UPGRADE</span>
+                <span class="tag-sm amber">+2 New Tables</span>
+              </div>
+              <h3>Expanded Architecture to 6 Core Tables</h3>
+              <p>Added two dedicated automation tables with Supabase Row Level Security so Engineers only see their own assigned work:</p>
+              <div class="chip-row">
+                <span class="tbl-chip new">+ 5. pm_schedules (Weekly / Monthly / Quarterly / Yearly)</span>
+                <span class="tbl-chip new">+ 6. notifications (In-App Only)</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="evo2-right reveal d3">
+            <div class="diag-card">
+              <div class="tbl-head" style="margin-bottom:0;">
+                <span class="tbl-title">Refined System Architecture (Figure 4.9a · Prototype v2)</span>
+                <span class="tag-sm blue">Click to zoom</span>
+              </div>
+              <div class="diag-frame" data-zoom="assets/arch-vN.png"
+                data-cap="Figure 4.9a: Refined System Architecture (Prototype v2 — Next.js, Supabase Row Level Security, Preventive Service &amp; jsPDF)">
+                <img src="assets/arch-vN.png" alt="Refined System Architecture Prototype v2" />
+              </div>
+            </div>
+
+            <div class="diag-card">
+              <div class="tbl-head" style="margin-bottom:0;">
+                <span class="tbl-title">Refined 6-Table Domain Class Diagram (Figure 4.9b · Prototype v2)</span>
+                <span class="tag-sm amber">+pm_schedules · +notifications</span>
+              </div>
+              <div class="diag-frame" data-zoom="assets/domain-vN.png"
+                data-cap="Figure 4.9b: Refined Domain Class Diagram (6 Core Tables — 4 v1 Core + 2 v2 Automation Tables)">
+                <img src="assets/domain-vN.png" alt="Refined 6-Table Domain Class Diagram Prototype v2" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>FMMS · AMKOR Facilities Department · CSP650 · Chapter 4.3 · Click either diagram to inspect full-screen</span>
+        <span>09 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 10 — 8. CURRENT STATE (1 OF 2): LIVE SYSTEM DARK SHOWCASE
+         ==================================================================== -->
+    <section class="slide theme-dark" data-theme="dark" data-title="10 · Current State — Live System"
+      data-notes="[11:30 – 13:30 · 2 MIN — CORE DEMO SLIDE]&#10;&#10;Moving to the Current State of my project — Slide 10 showcases our live Prototype v2 already deployed 24/7 on Vercel and connected to Supabase.&#10;&#10;[ACTION 1: Click 'v1 · Old Interface' tab, then switch back to 'v2 · Dashboard']&#10;Here you can directly compare our earlier Prototype v1 baseline against our redesigned Prototype v2 interface featuring AMKOR's corporate identity, a combined Corrective and Preventive table with 10-records-per-page pagination, in-page pop-up modals so users never lose context, and visual maintenance charts calculated strictly from maintenance records — with zero sensors.&#10;&#10;[ACTION 2: Click 'Preventive Schedule', 'In-App Alerts', and 'PDF & CSV Export' tabs briefly]&#10;We have implemented all 7 Use Cases: dedicated Preventive Maintenance scheduling with prominent due dates, In-App Alerts triggered 1 day before and on due dates, and one-click single-file PDF and CSV history exports. Notice also our consistent status colour legend on the left: Green for completed on time, Amber for approaching deadline, and Red for overdue.&#10;&#10;[ACTION 3: Offer quick live demo]&#10;If you wish, Dr., I can click Open Live FMMS right here to show the live web application during Q&A.">
+      <div class="inner">
+        <div class="slide-top reveal d1">
+          <div>
+            <div class="kicker">10 · CURRENT STATE OF PROJECT (1 OF 2) · LIVE SYSTEM</div>
+            <h2 class="display">Live Prototype v2 on Vercel.</h2>
+          </div>
+          <span class="update-pill">&#9733; LIVE · ALL 7 USE CASES BUILT</span>
+        </div>
+
+        <div class="dash-split">
+          <div class="dash-side reveal d2">
+            <p class="subtext" style="font-size:16px;">
+              Combined Corrective + Preventive dashboard, <strong>10 records per page pagination</strong>, in-page pop-up modals, and maintenance-record charts (zero sensors).
+            </p>
+
+            <div class="status-key" aria-label="Maintenance status colour legend">
+              <div class="sk-row">
+                <span class="sk-dot green"></span>
+                <span><strong>Green</strong> — Completed on time</span>
+              </div>
+              <div class="sk-row">
+                <span class="sk-dot amber"></span>
+                <span><strong>Yellow / Amber</strong> — In Progress, approaching due</span>
+              </div>
+              <div class="sk-row">
+                <span class="sk-dot red"></span>
+                <span><strong>Red</strong> — Overdue</span>
+              </div>
+            </div>
+
+            <a class="live-cta" href="https://fyp-fmms.vercel.app/dashboard/supervisor" target="_blank" rel="noopener noreferrer">
+              Open Live FMMS (Vercel) &#8599;
+            </a>
+          </div>
+
+          <div class="dash-showcase reveal d3">
+            <div class="dash-tabs" role="tablist" aria-label="FMMS prototype views">
+              <button class="dash-tab active" type="button" data-src="assets/dashboard-vN.png" data-cap="Prototype v2 (Latest): Combined Corrective + Preventive Dashboard, 10/page pagination &amp; Records-Only Charts">v2 · Dashboard</button>
+              <button class="dash-tab" type="button" data-src="assets/ui-v1-dashboard.png" data-cap="Prototype v1 (Old Baseline): Earlier interface before Amkor identity, connected tab &amp; combined Preventive view">v1 · Old Interface</button>
+              <button class="dash-tab" type="button" data-src="assets/pm-modal-vN.png" data-cap="Preventive Maintenance Schedule: Separate schedule table with in-page modal (Weekly, Monthly, Quarterly, Yearly)">Preventive Schedule</button>
+              <button class="dash-tab" type="button" data-src="assets/notifications-vN.png" data-cap="Notifications: In-app alerts only (new breakdown + reminders 1 day before &amp; on due day)">In-App Alerts</button>
+              <button class="dash-tab" type="button" data-src="assets/reports-vN.png" data-cap="Reports &amp; Export: Search/filter by equipment &amp; priority + One-Click Single-File PDF &amp; CSV">PDF &amp; CSV Export</button>
+            </div>
+
+            <div class="dash-frame" id="dashFrame" data-zoom="assets/dashboard-vN.png"
+              data-cap="Prototype v2 (Latest): Combined Corrective + Preventive Dashboard, 10/page pagination &amp; Records-Only Charts">
+              <img id="dashImg" src="assets/dashboard-vN.png" alt="FMMS Live Prototype v2 Dashboard" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>FMMS · AMKOR Facilities Department · CSP650 · Click tabs to compare v1 vs v2 · Click image to zoom</span>
+        <span>10 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 11 — 8. CURRENT STATE (2 OF 2): CLEAR "WE ARE HERE" STATUS
+         ==================================================================== -->
+    <section class="slide theme-soft" data-theme="light" data-title="11 · Current State — Where We Are Now"
+      data-notes="[13:30 – 14:30 · 1 MIN]&#10;&#10;Finally, Slide 11 gives an honest, transparent picture of exactly where my project stands today.&#10;&#10;Looking at the 5-stage progress tracker across the top: Stages 1, 2, and 3 — Knowledge Acquisition, Requirements Analysis, and both Prototype v1 and v2 User Design iterations — are complete.&#10;Right now, we are at Stage 4: Phase 4 Construction and Final Review.&#10;&#10;In terms of deliverables:&#10;Our Live Web System covering all 7 Use Cases is 95 percent ready and running on Vercel.&#10;Our Software Requirements Specification version 1.3 is 100 percent finalized with 17 embedded diagrams.&#10;Our Thesis Report Chapters 1 to 4 are at 82 percent draft, and our Software Design Document diagrams are 60 percent complete.&#10;&#10;Over the final sprint to January 2027, only three tasks remain: collecting final AMKOR Prototype v2 review feedback and load-time evidence for Chapter 4, completing the Software Design Document write-up and Thesis Chapter 5, and preparing for our Final Year Project Exhibition. As noted at the bottom right, formal User Acceptance Testing and factory Cutover remain excluded from scope.&#10;&#10;[ACTION: Click 'View Full Gantt Chart' button if examiner asks to check timeline dates.]">
+      <div class="inner">
+        <div class="slide-top reveal d1">
+          <div>
+            <div class="kicker">11 · CURRENT STATE OF PROJECT (2 OF 2) · WHERE WE ARE NOW</div>
+            <h2 class="display">Current Stage: Phase 4 Construction.</h2>
+          </div>
+          <button type="button" class="hud-btn" style="height:36px; border-color:var(--amkor-blue); color:var(--amkor-blue);"
+            data-zoom="assets/gantt-chart.png"
+            data-cap="AMKOR FMMS Full Project Execution Gantt Chart (March 2026 – January 2027)">
+            View Full Gantt Chart (March 2026 – January 2027) &#8599;
+          </button>
+        </div>
+
+        <!-- Crystal-Clear 5-Stage "WE ARE HERE" Project Tracker -->
+        <div class="state-stepper reveal d2">
+          <div class="st-node done">
+            <div class="st-badge"><span>STAGE 1</span><span>&#10003; DONE</span></div>
+            <div class="st-title">Knowledge Acquisition</div>
+            <div class="st-sub">Proposal Chapters 1–3 &amp; Literature Review approved (March–June 2026)</div>
+          </div>
+          <div class="st-node done">
+            <div class="st-badge"><span>STAGE 2</span><span>&#10003; DONE</span></div>
+            <div class="st-title">Requirements Analysis</div>
+            <div class="st-sub">AMKOR interviews, 7 Use Cases &amp; Requirements Specification (July 2026)</div>
+          </div>
+          <div class="st-node done">
+            <div class="st-badge"><span>STAGE 3</span><span>&#10003; DONE</span></div>
+            <div class="st-title">User Design (v1 &amp; v2)</div>
+            <div class="st-sub">Iteration 1 (4 tables) &#8594; Iteration 2 (6 tables) complete</div>
+          </div>
+          <div class="st-node here">
+            <div class="st-badge"><span>STAGE 4</span><span>&#9733; WE ARE HERE</span></div>
+            <div class="st-title">Construction &amp; Review</div>
+            <div class="st-sub">Live on Vercel (95%) · Progress Evaluation (December 2026)</div>
+          </div>
+          <div class="st-node upcoming">
+            <div class="st-badge"><span>STAGE 5</span><span>NEXT · JAN 2027</span></div>
+            <div class="st-title">Final Report &amp; Showcase</div>
+            <div class="st-sub">Design Document prose, Chapter 5 &amp; Final Exhibition</div>
+          </div>
+        </div>
+
+        <div class="prog-grid" style="margin-top:16px;">
+          <div class="prog-col done-col reveal d2" style="padding:20px 24px;">
+            <div>
+              <div class="kicker" style="margin-bottom:8px;">DELIVERABLE COMPLETION TODAY</div>
+              <div class="ready-list">
+                <div class="ready-row">
+                  <div class="ready-top"><span>Live Web System (All 7 Use Cases)</span><span class="tag-sm green">95% Ready</span></div>
+                  <div class="ready-sub">Deployed 24/7 at <strong>fyp-fmms.vercel.app</strong> (Next.js + Supabase Row Level Security)</div>
+                  <div class="ready-track"><div class="ready-fill green" style="width:95%;"></div></div>
+                </div>
+                <div class="ready-row">
+                  <div class="ready-top"><span>Software Requirements Specification (v1.3)</span><span class="tag-sm green">100% Done</span></div>
+                  <div class="ready-sub">Synced with Chapter 4: 2 actors, 11 Functional + 4 Non-Functional Requirements &amp; 17 diagrams</div>
+                  <div class="ready-track"><div class="ready-fill green" style="width:100%;"></div></div>
+                </div>
+                <div class="ready-row">
+                  <div class="ready-top"><span>Thesis Report (Chapters 1–5)</span><span class="tag-sm amber">82% Draft</span></div>
+                  <div class="ready-sub">Chapters 1–4 updated to Modified methodology; adding Prototype v2 review &amp; Chapter 5 next</div>
+                  <div class="ready-track"><div class="ready-fill amber" style="width:82%;"></div></div>
+                </div>
+                <div class="ready-row">
+                  <div class="ready-top"><span>Software Design Document</span><span class="tag-sm blue">60% Diagrams</span></div>
+                  <div class="ready-sub">v1 &amp; v2 Architecture, 6-table Domain Class &amp; Wireframes completed; full write-up next</div>
+                  <div class="ready-track"><div class="ready-fill" style="width:60%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prog-col next-col reveal d3" style="padding:20px 24px;">
+            <div>
+              <div class="kicker" style="margin-bottom:12px;">REMAINING 3 TASKS TO JANUARY 2027</div>
+              <ul class="prog-list" style="gap:14px;">
+                <li class="prog-item" style="font-size:15px;">
+                  <span class="prog-dot">1</span>
+                  <span><strong>AMKOR Prototype v2 Review</strong> — Collect final Google Form feedback &amp; 1–3 seconds load check for Chapter 4</span>
+                </li>
+                <li class="prog-item" style="font-size:15px;">
+                  <span class="prog-dot">2</span>
+                  <span><strong>Finalize Design Document &amp; Thesis Chapters 1–5</strong> — Complete write-up, embed Figures 4.1–4.13 &amp; Chapter 5</span>
+                </li>
+                <li class="prog-item" style="font-size:15px;">
+                  <span class="prog-dot">3</span>
+                  <span><strong>Final Year Project Exhibition (January 2027)</strong> — Present live end-to-end Supervisor &amp; Engineer walkthrough</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="tbd-callout">
+              Scope Note: Iterative stakeholder prototype review only — formal User Acceptance Testing &amp; factory Cutover are excluded from scope.
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>FMMS · AMKOR Facilities Department · CSP650 · Current State: Stage 4 (Phase 4 Construction &amp; Review)</span>
+        <span>11 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 12 — CLOSING / QUESTIONS & ANSWERS (CINEMATIC DUSK HERO)
+         ==================================================================== -->
+    <section class="slide theme-dark" data-theme="dark" data-title="12 · Closing & Questions"
+      data-notes="[14:30 – 15:00 · 0.5 MIN]&#10;&#10;That concludes my CSP650 Project Progress Presentation for the AMKOR Facilities Maintenance Management System.&#10;&#10;Thank you very much, Ts. Dr. Maslina Binti Abdul Aziz and Madam Fauziah binti Ahmad, for your time, guidance, and valuable feedback.&#10;&#10;I am now open to any questions, comments, or suggestions — and I would be happy to launch the live FMMS application on screen for a quick walkthrough. Thank you.">
+      <img class="bg-photo ken-burns" src="assets/closing-plant-dusk.jpg" alt="Industrial facilities plant at blue twilight" />
+      <div class="scrim-dusk"></div>
+
+      <div class="inner">
+        <div class="closing-wrap">
+          <div class="reveal d1" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <div class="amkor-badge">
+              <img src="assets/amkor-logo.jpg" alt="AMKOR Technology Malaysia Logo" />
+            </div>
+            <span style="font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:#E2E8F0;">
+              CSP650 · PROJECT PROGRESS EVALUATION
+            </span>
+          </div>
+
+          <div class="closing-center">
+            <h2 class="display-xl reveal d2" style="color:#FFFFFF;">Thank You.</h2>
+            <div class="closing-sub reveal d3">Questions &amp; Feedback?</div>
+            <div class="reveal d4" style="margin-top:26px;">
+              <a class="live-cta" href="https://fyp-fmms.vercel.app/dashboard/supervisor" target="_blank" rel="noopener noreferrer">
+                Launch Live FMMS Demo &#8599;
+              </a>
+            </div>
+          </div>
+
+          <div class="cover-meta-bar reveal d4" style="max-width:780px;">
+            <div class="cm-item">
+              <span class="cm-k">Student</span>
+              <span class="cm-v">Muhammad Daniel Farhan bin Ahmad Yunus · 2025119525</span>
+            </div>
+            <div class="cm-item">
+              <span class="cm-k">Project Supervisor</span>
+              <span class="cm-v">Madam Fauziah binti Ahmad</span>
+            </div>
+            <div class="cm-item">
+              <span class="cm-k">Presented To</span>
+              <span class="cm-v">Ts. Dr. Maslina Binti Abdul Aziz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>FMMS · AMKOR Facilities Department · CSP650</span>
+        <span>12 / 12</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-panel" id="notesPanel" aria-live="polite">
+    <div class="notes-head">
+      <span id="notesTitle">Speaker Notes · 01 Title &amp; Supervisor</span>
+      <button class="notes-close" id="notesClose" type="button" aria-label="Close speaker notes">&times;</button>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  </aside>
+
+  <!-- Click-to-Zoom Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged visual">
+    <div>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-cap" id="lightboxCap"></div>
+    </div>
+  </div>
+
+  <script src="deck.js?v=20261215-v2"></script>
+</body>
+</html>
