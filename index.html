@@ -4,30 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AMKOR FMMS — CSP650 Presentation Hub</title>
-  <meta name="description" content="Presentation portal for CSP650 Final Year Project: Development of a Web-Based Facilities Maintenance Management System (FMMS) with Dashboard Capability for AMKOR Technology Malaysia Sdn. Bhd." />
+  <meta name="description" content="Presentation portal for CSP650 Final Year Project: Development of Facilities Maintenance Management System (FMMS) for AMKOR Technology Malaysia Sdn. Bhd." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-stage: #ECE7DD;
-      --bg-surface: #F9F6EF;
-      --bg-elevated: #F1ECE1;
-      --bg-anchor: #0B1F3F;
-      --anchor-ink: #F9F6EF;
-      --anchor-muted: #B8C6DB;
-      --border: #D8D0C1;
-      --border-strong: #B6AC9A;
-      --text-1: #0B1F3F;
-      --text-2: #3A475C;
-      --text-3: #647082;
-      --gold: #9E7B34;
-      --gold-bright: #C9A55C;
+      --bg-navy: #0B1F3F;
+      --bg-navy-deep: #07152C;
+      --bg-navy-card: #122B54;
+      --cream: #F9F6EF;
+      --cream-elevated: #EFECE3;
+      --navy-ink: #0B1F3F;
+      --ink-light: #F9F6EF;
+      --ink-muted: #B9C8DE;
+      --ink-subtle: #889CB8;
+      --border-navy: rgba(249, 246, 239, 0.14);
+      --border-gold: rgba(201, 165, 92, 0.48);
+      --gold: #C9A55C;
       --gold-light: #F0DFB3;
-      --gold-10: rgba(201, 165, 92, 0.14);
-      --gold-20: rgba(201, 165, 92, 0.28);
-      --emerald: #0F766E;
-      --emerald-10: rgba(15, 118, 110, 0.14);
+      --gold-dark: #967128;
+      --emerald: #2DD4BF;
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --font-display: 'Sora', system-ui, sans-serif;
       --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -38,8 +35,8 @@
 
     html, body {
       min-height: 100%;
-      background-color: var(--bg-stage);
-      color: var(--text-1);
+      background: radial-gradient(1200px 680px at 15% 10%, #13315E 0%, var(--bg-navy) 52%, var(--bg-navy-deep) 100%);
+      color: var(--ink-light);
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -51,7 +48,7 @@
       left: 0;
       width: 100%;
       height: 3.5px;
-      background: linear-gradient(90deg, var(--bg-anchor) 0%, var(--gold-bright) 62%, var(--bg-anchor) 100%);
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 55%, var(--gold) 100%);
       transform-origin: left center;
       transform: scaleX(0);
       animation: ruleDraw 900ms var(--ease-out) 100ms forwards;
@@ -77,50 +74,40 @@
       justify-content: space-between;
       gap: 20px;
       padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-navy);
       opacity: 0;
       transform: translateY(-8px);
       animation: fadeDown 500ms var(--ease-out) 80ms forwards;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
 
     .logo-chip {
-      height: 38px;
-      padding: 5px 10px;
+      height: 40px;
+      padding: 6px 12px;
       border-radius: 9px;
       background: #FFFFFF;
-      border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(11, 31, 63, 0.06);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
 
-    .logo-chip img {
-      height: 22px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
+    .logo-chip img { height: 22px; width: auto; object-fit: contain; display: block; }
 
     .brand-title {
       font-family: var(--font-display);
       font-size: 14.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--text-1);
+      color: var(--ink-light);
     }
 
     .brand-sub {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-3);
-      letter-spacing: 0.04em;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       margin-top: 2px;
     }
@@ -131,9 +118,9 @@
       gap: 8px;
       padding: 8px 15px;
       border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--text-1);
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-light);
       text-decoration: none;
       font-family: var(--font-mono);
       font-size: 11.5px;
@@ -143,18 +130,16 @@
 
     .live-pill:hover {
       transform: translateY(-1px);
-      border-color: var(--gold-bright);
-      background: #FFFFFF;
+      border-color: var(--gold-light);
+      background: rgba(201, 165, 92, 0.16);
     }
-
-    .live-pill:active { transform: scale(0.97); }
 
     .dot-emerald {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 0 3px var(--emerald-10);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22);
     }
 
     .canvas {
@@ -170,7 +155,7 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-light);
       margin-bottom: 18px;
       opacity: 0;
       transform: translateY(10px);
@@ -183,22 +168,12 @@
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.035em;
-      color: var(--text-1);
+      color: var(--ink-light);
       margin-bottom: 22px;
     }
 
-    .line-mask {
-      display: block;
-      overflow: hidden;
-      padding-bottom: 4px;
-    }
-
-    .line-inner {
-      display: block;
-      transform: translateY(110%);
-      animation: lineReveal 720ms var(--ease-out) forwards;
-    }
-
+    .line-mask { display: block; overflow: hidden; padding-bottom: 4px; }
+    .line-inner { display: block; transform: translateY(110%); animation: lineReveal 720ms var(--ease-out) forwards; }
     .line-mask:nth-child(1) .line-inner { animation-delay: 200ms; }
     .line-mask:nth-child(2) .line-inner { animation-delay: 300ms; }
     .line-mask:nth-child(3) .line-inner { animation-delay: 400ms; }
@@ -208,7 +183,7 @@
     .lead {
       font-size: 15.5px;
       line-height: 1.66;
-      color: var(--text-2);
+      color: var(--ink-muted);
       max-width: 540px;
       margin-bottom: 28px;
       opacity: 0;
@@ -221,8 +196,8 @@
       align-items: center;
       gap: 16px;
       padding: 16px 20px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+      background: var(--bg-navy-card);
+      border: 1px solid var(--border-navy);
       border-radius: 13px;
       max-width: 540px;
       opacity: 0;
@@ -234,44 +209,23 @@
       width: 52px;
       height: 52px;
       border-radius: 11px;
-      background: var(--bg-anchor);
-      color: var(--gold-light);
+      background: var(--gold);
+      color: var(--navy-ink);
       font-family: var(--font-display);
       font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.02em;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(201, 165, 92, 0.45);
       flex-shrink: 0;
     }
 
-    .author-name {
-      font-family: var(--font-display);
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-1);
-      letter-spacing: -0.015em;
-    }
+    .author-name { font-family: var(--font-display); font-size: 14.5px; font-weight: 700; color: var(--ink-light); }
+    .author-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-subtle); margin-top: 3px; }
+    .author-sv { font-size: 12.5px; color: var(--ink-muted); margin-top: 4px; }
+    .author-sv strong { color: var(--gold-light); }
 
-    .author-meta {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-3);
-      margin-top: 3px;
-    }
-
-    .author-sv {
-      font-size: 12.5px;
-      color: var(--text-2);
-      margin-top: 4px;
-    }
-
-    .deck-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+    .deck-stack { display: flex; flex-direction: column; gap: 18px; }
 
     .deck-card {
       position: relative;
@@ -284,19 +238,21 @@
       transform: translateY(18px);
     }
 
+    /* Primary Deck Card: Warm Cream executive card popping on Deep Navy background */
     .deck-card.primary {
-      background: var(--bg-anchor);
-      color: var(--anchor-ink);
-      border: 1px solid rgba(201, 165, 92, 0.48);
-      box-shadow: 0 22px 44px -12px rgba(11, 31, 63, 0.30);
+      background: var(--cream);
+      color: var(--navy-ink);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 24px 50px -12px rgba(4, 10, 22, 0.55);
       padding: 28px 30px;
       animation: cardEnter 650ms var(--ease-out) 380ms forwards;
     }
 
+    /* Secondary Deck Card: Deep Midnight Navy Glass Card */
     .deck-card.secondary {
-      background: var(--bg-surface);
-      color: var(--text-1);
-      border: 1px solid var(--border);
+      background: var(--bg-navy-card);
+      color: var(--ink-light);
+      border: 1px solid var(--border-navy);
       padding: 24px 30px;
       animation: cardEnter 650ms var(--ease-out) 500ms forwards;
     }
@@ -304,36 +260,27 @@
     .deck-card:hover { transform: translateY(-3px); }
 
     .deck-card.primary:hover {
-      box-shadow: 0 28px 54px -12px rgba(11, 31, 63, 0.40);
-      border-color: var(--gold-bright);
+      box-shadow: 0 30px 60px -12px rgba(4, 10, 22, 0.72);
+      border-color: var(--gold-light);
     }
 
     .deck-card.secondary:hover {
-      border-color: var(--gold-bright);
-      box-shadow: 0 14px 30px -10px rgba(11, 31, 63, 0.12);
+      border-color: var(--gold);
+      box-shadow: 0 18px 36px -12px rgba(4, 10, 22, 0.50);
     }
-
-    .deck-card:active { transform: scale(0.985); }
 
     .deck-card.primary::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(420px circle at var(--mx, 80%) var(--my, 20%), rgba(201, 165, 92, 0.18), transparent 65%);
+      background: radial-gradient(420px circle at var(--mx, 80%) var(--my, 20%), rgba(201, 165, 92, 0.22), transparent 65%);
       opacity: 0;
       transition: opacity 280ms ease;
       pointer-events: none;
     }
-
     .deck-card.primary:hover::before { opacity: 1; }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 
     .deck-index {
       font-family: var(--font-mono);
@@ -341,15 +288,13 @@
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--gold-light);
+      color: var(--gold-dark);
     }
-
-    .deck-card.secondary .deck-index { color: var(--text-3); }
+    .deck-card.secondary .deck-index { color: var(--gold-light); }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
       padding: 4px 10px;
       border-radius: 6px;
       font-family: var(--font-mono);
@@ -360,65 +305,46 @@
     }
 
     .status-ready {
-      background: rgba(15, 118, 110, 0.28);
-      color: #5EEAD4;
-      border: 1px solid rgba(94, 234, 212, 0.32);
+      background: #0B1F3F;
+      color: var(--gold-light);
+      border: 1px solid rgba(201, 165, 92, 0.45);
     }
 
     .status-soon {
-      background: var(--gold-10);
-      color: var(--gold);
-      border: 1px solid var(--gold-20);
+      background: rgba(201, 165, 92, 0.14);
+      color: var(--gold-light);
+      border: 1px solid rgba(201, 165, 92, 0.35);
     }
 
-    .card-title {
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-
+    .card-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 10px; }
     .deck-card.secondary .card-title { font-size: 20px; }
 
-    .card-desc {
-      font-size: 14px;
-      line-height: 1.62;
-      color: var(--anchor-muted);
-      margin-bottom: 22px;
-    }
-
-    .deck-card.secondary .card-desc {
-      color: var(--text-2);
-      margin-bottom: 18px;
-    }
+    .card-desc { font-size: 14px; line-height: 1.62; color: #364357; margin-bottom: 22px; }
+    .deck-card.secondary .card-desc { color: var(--ink-muted); margin-bottom: 18px; }
 
     .card-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-top: 16px;
-      border-top: 1px solid rgba(249, 246, 239, 0.14);
+      border-top: 1px solid #DDD5C7;
       font-family: var(--font-mono);
       font-size: 12px;
     }
+    .deck-card.secondary .card-foot { border-top-color: var(--border-navy); }
 
-    .deck-card.secondary .card-foot { border-top-color: var(--border); }
-
-    .route-hint { color: rgba(249, 246, 239, 0.62); }
-    .deck-card.secondary .route-hint { color: var(--text-3); }
+    .route-hint { color: #647082; }
+    .deck-card.secondary .route-hint { color: var(--ink-subtle); }
 
     .cta-arrow {
-      font-weight: 600;
-      color: var(--gold-light);
+      font-weight: 700;
+      color: var(--navy-ink);
       display: inline-flex;
       align-items: center;
       gap: 6px;
       transition: transform 200ms var(--ease-out);
     }
-
-    .deck-card.secondary .cta-arrow { color: var(--gold); }
+    .deck-card.secondary .cta-arrow { color: var(--gold-light); }
     .deck-card:hover .cta-arrow { transform: translateX(3px); }
 
     .footer {
@@ -428,10 +354,10 @@
       flex-wrap: wrap;
       gap: 12px;
       padding-top: 18px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-navy);
       font-family: var(--font-mono);
       font-size: 11.5px;
-      color: var(--text-3);
+      color: var(--ink-subtle);
     }
 
     @keyframes fadeDown { to { opacity: 1; transform: translateY(0); } }
@@ -443,11 +369,6 @@
       .shell { padding: 24px 20px 32px; gap: 28px; }
       .canvas { grid-template-columns: 1fr; gap: 28px; }
       .masthead { flex-direction: column; align-items: flex-start; gap: 12px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
-      .top-rule, .masthead, .kicker, .line-inner, .lead, .author-strip, .deck-card { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
@@ -503,7 +424,7 @@
           </div>
           <h2 class="card-title">Project Progress Presentation</h2>
           <p class="card-desc">
-            Presented to <strong>Ts. Dr. Maslina Binti Abdul Aziz</strong> (15 min). Highlights all new updates: 2-role simplification, Next.js + Supabase stack, 4-phase Modified RAD, Chapter 4 Use Case &amp; 6-table architecture findings, and live Prototype vN status.
+            Presented to <strong>Ts. Dr. Maslina Binti Abdul Aziz</strong> (15 min). Highlights all new updates: 2-role simplification, Next.js + Supabase stack, Modified RAD methodology, Chapter 4 Use Case &amp; 6-table architecture findings, and live Prototype vN status.
           </p>
           <div class="card-foot">
             <span class="route-hint">/progress/</span>
@@ -514,11 +435,11 @@
         <a class="deck-card secondary" href="exhibition/">
           <div class="card-top">
             <span class="deck-index">Deck 02 · Final Showcase</span>
-            <span class="status-badge status-soon">Coming Soon · Final Week</span>
+            <span class="status-badge status-soon">Coming Soon · Jan '27</span>
           </div>
           <h2 class="card-title">FYP Exhibition Presentation</h2>
           <p class="card-desc">
-            Final showcase deck &amp; live interactive Supervisor/Engineer system walkthrough prepared for FYP Exhibition following full UAT sign-off with AMKOR Facilities Department.
+            Final showcase deck &amp; live interactive Supervisor/Engineer system walkthrough prepared for FYP Exhibition following prototype validation with AMKOR Facilities Department.
           </p>
           <div class="card-foot">
             <span class="route-hint">/exhibition/</span>

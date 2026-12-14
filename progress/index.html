@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CSP650 Project Progress — AMKOR FMMS</title>
-  <meta name="description" content="CSP650 Project Progress Presentation: Development of a Web-Based Facilities Maintenance Management System (FMMS) with Dashboard Capability for AMKOR Technology Malaysia Sdn. Bhd." />
+  <meta name="description" content="CSP650 Project Progress Presentation: Development of Facilities Maintenance Management System (FMMS) for AMKOR Technology Malaysia Sdn. Bhd." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -48,7 +48,7 @@
            SLIDE 01 — COVER (TITLE & SUPERVISOR NAME)
       ================================================================== -->
       <section class="slide active" data-section="01 · Cover"
-        data-notes="Assalamualaikum and good day Ts. Dr. Maslina and Madam Fauziah. I am Muhammad Daniel Farhan Bin Ahmad Yunus (2025119525). Today I will present my CSP650 Project Progress for the Web-Based Facilities Maintenance Management System (FMMS) with Dashboard Capability for AMKOR Technology Malaysia Sdn. Bhd., highlighting all key updates since proposal: 2-role simplification, Next.js + Supabase stack, 4-phase Modified RAD, Chapter 4 Use Cases, and our live Prototype vN.">
+        data-notes="Assalamualaikum and good day Ts. Dr. Maslina and Madam Fauziah. I am Muhammad Daniel Farhan Bin Ahmad Yunus (2025119525). Today I will present my CSP650 Project Progress for the Development of Facilities Maintenance Management System (FMMS) for AMKOR Technology Malaysia Sdn. Bhd., highlighting all key updates since proposal: 2-role simplification, Next.js + Supabase stack, Modified RAD iterations, Chapter 4 Use Cases, and our live Prototype vN.">
         <div class="slide-inner">
           <div class="cover-top-strip">
             <span>CSP650 · Project Progress Presentation</span>
@@ -58,17 +58,17 @@
           <div class="cover-grid">
             <div>
               <h1 class="cover-h1">
-                <span class="reveal-line"><span>Web-Based Facilities</span></span>
+                <span class="reveal-line"><span>Development of Facilities</span></span>
                 <span class="reveal-line"><span>Maintenance Management</span></span>
                 <span class="reveal-line"><span class="gold-accent">System (FMMS)</span></span>
               </h1>
               <p class="cover-sub stagger" data-d="2">
-                Centralised maintenance tracking with real-time dashboard capability, reversible audit trail, preventive maintenance scheduling, and one-click PDF/CSV audit exports for <strong>AMKOR Technology Malaysia Sdn. Bhd.</strong> (Telok Panglima Garang, Selangor).
+                Web-based centralised maintenance platform with real-time dashboard capability, reversible audit trail, preventive maintenance scheduling, and one-click PDF/CSV exports for <strong>AMKOR Technology Malaysia Sdn. Bhd.</strong> (Kuala Langat, Selangor).
               </p>
               <div class="cover-pills stagger" data-d="3">
-                <span class="badge navy">Next.js + Supabase + Vercel</span>
-                <span class="badge gold">Modified RAD (2 Iterations)</span>
-                <span class="badge emerald">Live Prototype vN Ready</span>
+                <span class="badge on-navy-cream">Next.js + Supabase + Vercel</span>
+                <span class="badge on-navy-gold">Modified RAD (2 Iterations)</span>
+                <span class="badge on-navy-teal">Live Prototype vN Ready</span>
               </div>
             </div>
 
@@ -108,17 +108,17 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 02 — BACKGROUND OF STUDY
+           SLIDE 02 — BACKGROUND OF STUDY & PROBLEM STATEMENT (FROM PROPOSAL)
       ================================================================== -->
       <section class="slide" data-section="02 · Background of Study"
-        data-notes="AMKOR Technology Malaysia operates 24/7 across 3 shifts, relying on critical Facilities utilities like Chillers, Cooling Towers, Air Compressors, AHUs, Vacuum Pumps, Generators, and Scrubbers. Preliminary and structured interviews confirmed that manual paper forms, physical control-room logbooks, WhatsApp messages, and scattered Excel files cause double work and waste 30 minutes to 2 hours just to retrieve old records during breakdowns.">
+        data-notes="From our Proposal and AMKOR interviews: AMKOR Technology Malaysia operates critical facilities equipment 24/7, managing hundreds of equipment units where any unplanned downtime can cost thousands of ringgit per hour. Yet despite being a high-tech semiconductor facility, maintenance still relies on unorganised paper logs, WhatsApp messages, and scattered Excel files — wasting 30 to 120 minutes per breakdown searching old history and leaving audit trails incomplete.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
-              <div class="kicker">02 · Background of Study</div>
+              <div class="kicker">02 · Background of Study &amp; Problem Statement</div>
               <h2 class="slide-title">Why AMKOR Facilities Still Struggles with Manual Maintenance Tracking</h2>
             </div>
-            <span class="slide-tag">Problem Context</span>
+            <span class="slide-tag">Proposal Ch 1 + Interviews</span>
           </div>
 
           <div class="slide-body">
@@ -126,17 +126,17 @@
               <div class="stat-stack">
                 <div class="context-card stagger" data-d="1">
                   <div class="context-lead">
-                    Semiconductor utilities run <span>24/7 across 3 shifts</span> — yet maintenance records remain trapped on paper and Excel.
+                    AMKOR operates critical facilities equipment <span>24/7 across 3 shifts</span> — where unplanned downtime costs thousands of ringgit per hour.
                   </div>
                   <p class="context-copy">
-                    AMKOR Facilities Department manages critical plant utilities (Chiller, Cooling Tower, Air Compressor, AHU, Vacuum Pump, Generator, Scrubber). Any unplanned failure halts cleanroom operations and risks costly production losses.
+                    The Facilities Department manages hundreds of critical plant utility units (Chiller, Cooling Tower, Air Compressor, AHU, Vacuum Pump, Generator, Scrubber). Despite operating in a high-tech semiconductor environment, maintenance tracking remains manual.
                   </p>
                 </div>
 
                 <div class="stat-row stagger" data-d="2">
                   <div class="stat-num" data-count="120" data-prefix="30–" data-suffix="m">30–120m</div>
                   <div>
-                    <div class="stat-desc">Time wasted per breakdown searching physical control-room logbooks and scattered annual Excel sheets.</div>
+                    <div class="stat-desc">Time lost per breakdown digging through physical control-room paper logs and scattered Excel files.</div>
                     <div class="stat-src">AMKOR Interviews · PQ6 &amp; SQ6</div>
                   </div>
                 </div>
@@ -144,7 +144,7 @@
                 <div class="stat-row stagger" data-d="3">
                   <div class="stat-num" data-count="45" data-prefix="30–" data-suffix="%">30–45%</div>
                   <div>
-                    <div class="stat-desc">Share of total semiconductor plant downtime attributed to unplanned equipment failures.</div>
+                    <div class="stat-desc">Share of total semiconductor plant downtime caused by unplanned equipment failures.</div>
                     <div class="stat-src">Islam (2024) · Proposal Ch 2.3</div>
                   </div>
                 </div>
@@ -152,34 +152,34 @@
                 <div class="stat-row dark stagger" data-d="4">
                   <div class="stat-num">24/7</div>
                   <div>
-                    <div class="stat-desc">Continuous plant shift coverage requiring <strong>instant 1–3s web access</strong> on mobile (on-site) and desktop (office).</div>
+                    <div class="stat-desc">Continuous plant shift operations requiring <strong>1–3s responsive web access</strong> on mobile (on-site) &amp; office PC.</div>
                     <div class="stat-src">AMKOR Interviews · PQ11, PQ14 &amp; SQ10</div>
                   </div>
                 </div>
               </div>
 
               <div class="story-chain">
-                <article class="story-card stagger" data-d="2">
+                <article class="story-card pain stagger" data-d="2">
                   <div class="step-box">01</div>
                   <div>
-                    <h3 class="story-h">Paper Forms, WhatsApp &amp; Double Work</h3>
-                    <p class="story-p">Engineers log breakdowns on paper forms or ad-hoc WhatsApp messages; Supervisors then retype completed jobs manually into isolated office PC Excel files — doubling workload and introducing data entry errors (PQ1, PQ3, SQ2).</p>
+                    <h3 class="story-h">Problem Statement: Unsystematic Paper &amp; Excel Workflows</h3>
+                    <p class="story-p">Maintenance records are stored in unorganised paper logs and scattered Excel files with no centralised database. When equipment breaks down, engineers manually search files to trace history — slowing response time and leaving audit trails incomplete (Proposal Ch 1.2).</p>
                   </div>
                 </article>
 
-                <article class="story-card pain stagger" data-d="3">
+                <article class="story-card stagger" data-d="3">
                   <div class="step-box">02</div>
                   <div>
-                    <h3 class="story-h">No Centralised DB, Missed PM &amp; Zero Visibility</h3>
-                    <p class="story-p">Physical records risk oil damage or loss (PQ3, PQ9). Without a live dashboard, Supervisors cannot see active work order statuses, overdue tasks, or who modified records; preventive maintenance schedules are frequently missed (PQ7, SQ5, SQ7).</p>
+                    <h3 class="story-h">Double Work, Zero Real-Time Visibility &amp; Missed PM</h3>
+                    <p class="story-p">Technicians log issues on paper or WhatsApp and Supervisors retype results into Excel (PQ1, SQ2). Supervisors cannot see live work order status, overdue tasks, or active assignments, and preventive schedules are often missed (PQ7, SQ5, SQ7).</p>
                   </div>
                 </article>
 
                 <article class="story-card solution stagger" data-d="4">
                   <div class="step-box">03</div>
                   <div>
-                    <h3 class="story-h">Proposed Solution: Centralised Web-Based FMMS</h3>
-                    <p class="story-p">A role-scoped web platform uniting <strong>Corrective Work Orders + Preventive Schedules</strong> in one colour-coded dashboard, backed by a mandatory reversible status audit trail, in-app reminders, and 1-click single-file PDF/CSV export.</p>
+                    <h3 class="story-h">Project Significance: Streamlined Digital FMMS</h3>
+                    <p class="story-p"><strong>(1) Streamlines manual processes</strong> via one centralised web database, <strong>(2) Enhances operational efficiency</strong> by cutting search time &amp; minimising downtime risk, and <strong>(3) Improves 24/7 accessibility</strong> for Supervisors &amp; Engineers anywhere (Proposal Ch 1.6).</p>
                   </div>
                 </article>
               </div>
@@ -187,30 +187,35 @@
           </div>
 
           <footer class="slide-foot">
-            <span>AMKOR Technology Malaysia Sdn. Bhd. · Telok Panglima Garang, Selangor</span>
-            <span>Chapter 1 · Introduction &amp; Problem Validation</span>
+            <span>AMKOR Technology Malaysia Sdn. Bhd. · Telok Panglima Garang, Kuala Langat, Selangor</span>
+            <span>Chapter 1 · Background, Problem &amp; Significance</span>
           </footer>
         </div>
       </section>
 
       <!-- =================================================================
-           SLIDE 03 — OBJECTIVES & SCOPE (WITH NEW INTERVIEW UPDATES)
+           SLIDE 03 — AIM, OBJECTIVES & SCOPE (VERBATIM FROM PROPOSAL)
       ================================================================== -->
       <section class="slide" data-section="03 · Objectives & Scope"
-        data-notes="Here are our three verbatim Research Objectives from Chapter 1.4, mapped directly to RAD Phases 2, 3, and 4. On the right, I want to highlight key scope refinements discovered during AMKOR stakeholder interviews: we simplified the proposal's 3 roles into 2 practical roles (Supervisor and Engineer), locked scope strictly to Facilities utilities rather than production machines, and confirmed in-app-only notifications with no SMS/WhatsApp.">
+        data-notes="Slide 3 presents our exact Project Aim, three Research Objectives, and Organisational, Functional, and Methodology Scope directly from our Proposal (Chapters 1.3 to 1.5 and Proposal Slides 4–5). In Card 04 on the bottom right, I also highlight the key interview-driven scope refinement from Chapter 4: simplifying from 3 draft roles into 2 roles (Supervisor and Engineer) and scoping strictly to Facilities utility equipment.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
-              <div class="kicker">03 · Project Objectives &amp; Scope</div>
-              <h2 class="slide-title">Clear Research Objectives &amp; Interview-Refined System Boundaries</h2>
+              <div class="kicker">03 · Aim, Project Objectives &amp; Scope</div>
+              <h2 class="slide-title">Proposal Objectives &amp; Focused Project Scope</h2>
             </div>
-            <span class="slide-tag highlight">Updated Scope · 3 → 2 Roles</span>
+            <span class="slide-tag highlight">Verbatim Proposal + Ch 4 Update</span>
           </div>
 
           <div class="slide-body">
             <div class="obj-scope-grid">
               <aside class="obj-panel stagger" data-d="1">
-                <span class="panel-kicker">Project Objectives (Chapter 1.4 &amp; Table 4.22)</span>
+                <span class="panel-kicker">Project Aim &amp; Objectives (Proposal Ch 1.3 &amp; 1.4)</span>
+
+                <div class="aim-card">
+                  <strong>Aim:</strong> To develop a Facilities Maintenance Management System (FMMS) for AMKOR Technology Malaysia Sdn. Bhd. that centralises maintenance records, provides real-time visibility of work order status, and replaces the current manual paper-based and Excel-based maintenance tracking system.
+                </div>
+
                 <div class="obj-list">
                   <div class="obj-item">
                     <span class="ro-badge">RO1</span>
@@ -225,66 +230,67 @@
                     <p class="obj-text">To develop the Facilities Maintenance Management System with dashboard capability.</p>
                   </div>
                 </div>
-                <p class="obj-aim">
-                  <strong>Core Aim:</strong> Replace fragmented paper logs and Excel files with one centralised web FMMS delivering real-time colour-coded visibility, audit integrity, and timely preventive servicing.
-                </p>
               </aside>
 
               <div class="scope-grid">
-                <div class="scope-card updated stagger" data-d="2">
+                <div class="scope-card stagger" data-d="2">
                   <div>
                     <div class="scope-top">
-                      <span class="scope-num">01 · Target Users</span>
-                      <span class="badge gold">UPDATED · SQ1</span>
+                      <span class="scope-num">01 · Organisational Scope</span>
+                      <span class="badge neutral">Proposal Ch 1.5</span>
                     </div>
-                    <h3 class="scope-h">2 Roles: Supervisor &amp; Engineer</h3>
-                    <p class="scope-p">Refined from 3 proposal roles into 2 per AMKOR feedback: <strong>Supervisor</strong> (full admin, user provisioning, PM, reports) and <strong>Engineer</strong> (merged engineer + on-site technician; scoped to own tasks).</p>
+                    <h3 class="scope-h">AMKOR Facilities Department</h3>
+                    <p class="scope-p">Focused specifically on the <strong>Facilities Department of AMKOR Technology Malaysia Sdn. Bhd.</strong> (Telok Panglima Garang, Kuala Langat, Selangor) — semiconductor assembly and test facility managing hundreds of critical facilities equipment units.</p>
                   </div>
-                  <div class="scope-foot">No public self-registration · RLS enforced</div>
+                  <div class="scope-foot">Target plant: 24/7, 3-shift utilities operations</div>
                 </div>
 
-                <div class="scope-card updated stagger" data-d="3">
+                <div class="scope-card stagger" data-d="3">
                   <div>
                     <div class="scope-top">
-                      <span class="scope-num">02 · Asset Scope</span>
-                      <span class="badge emerald">FACILITIES ONLY</span>
+                      <span class="scope-num">02 · Functional Scope</span>
+                      <span class="badge neutral">Proposal Ch 1.5</span>
                     </div>
-                    <h3 class="scope-h">7 Plant Utility Categories</h3>
-                    <p class="scope-p">Strictly Facilities utilities: <strong>Chiller, Cooling Tower, Air Compressor, AHU, Vacuum Pump, Generator &amp; Scrubber</strong> across Substation Utama, Bilik Loji &amp; Control Room.</p>
+                    <h3 class="scope-h">Core System Capabilities</h3>
+                    <ol class="scope-list">
+                      <li>Centralised database for maintenance records, equipment information &amp; work orders.</li>
+                      <li>Real-time monitoring dashboard for Supervisors and Engineers.</li>
+                      <li>Equipment maintenance history tracking for rapid retrieval of past records.</li>
+                    </ol>
                   </div>
-                  <div class="scope-foot">Excludes production-line chip machinery</div>
+                  <div class="scope-foot">+ PM schedules, in-app alerts &amp; PDF/CSV export</div>
                 </div>
 
                 <div class="scope-card stagger" data-d="4">
                   <div>
                     <div class="scope-top">
-                      <span class="scope-num">03 · Core Rules</span>
-                      <span class="badge neutral">SQ3–SQ9</span>
+                      <span class="scope-num">03 · Methodology Scope</span>
+                      <span class="badge emerald">Modified RAD</span>
                     </div>
-                    <h3 class="scope-h">Audit Trail &amp; In-App Alerts</h3>
-                    <p class="scope-p">Exactly <strong>3 flexible statuses</strong> (Pending / In Progress / Completed) with revert support + mandatory reason. Optional breakdown image. <strong>In-app notifications only</strong> (1 day before + due day).</p>
+                    <h3 class="scope-h">RAD Until Construction Phase</h3>
+                    <p class="scope-p">Follows <strong>Modified Rapid Application Development (RAD)</strong> from Knowledge Acquisition and Requirements Analysis through iterative User Design (Prototype, Test &amp; Refine) up to the <strong>Construction phase</strong>.</p>
                   </div>
-                  <div class="scope-foot">1-click single-file PDF + CSV export</div>
+                  <div class="scope-foot">Cutover phase is explicitly excluded from scope</div>
                 </div>
 
-                <div class="scope-card stagger" data-d="5">
+                <div class="scope-card updated stagger" data-d="5">
                   <div>
                     <div class="scope-top">
-                      <span class="scope-num">04 · Exclusions</span>
-                      <span class="badge rust">OUT OF SCOPE</span>
+                      <span class="scope-num">04 · Interview-Driven Update</span>
+                      <span class="badge gold">NEW · Ch 4</span>
                     </div>
-                    <h3 class="scope-h">Focused FYP Boundaries</h3>
-                    <p class="scope-p">Excludes IoT sensors, AI/ML predictive maintenance, spare parts inventory, ERP finance/procurement, SMS/WhatsApp/Email gateways, native mobile apps, and RAD Cutover deployment.</p>
+                    <h3 class="scope-h">2 Roles &amp; Facilities Utilities Only</h3>
+                    <p class="scope-p">Refined from 3 draft roles → <strong>2 roles (Supervisor &amp; Engineer)</strong> per SQ1. Scoped strictly to <strong>7 Facilities utilities</strong> (Chiller, Cooling Tower, Air Compressor, AHU, Vacuum Pump, Generator, Scrubber). Excludes IoT sensors, ERP/inventory &amp; production machines.</p>
                   </div>
-                  <div class="scope-foot">Downtime graphs use maintenance records only</div>
+                  <div class="scope-foot">No public self-registration · In-app alerts only</div>
                 </div>
               </div>
             </div>
           </div>
 
           <footer class="slide-foot">
-            <span>RO1 → Phase 2 Analysis · RO2 → Phase 3 Prototype &amp; Test · RO3 → Phase 4 Construction</span>
-            <span>Chapter 1.4 &amp; Chapter 4 Scope Alignment</span>
+            <span>RO1 → Phase 2 Analysis · RO2 → Phase 3 User Design (Prototype &amp; Test) · RO3 → Phase 4 Construction</span>
+            <span>Proposal Ch 1.3–1.5 &amp; Ch 4 Scope Update</span>
           </footer>
         </div>
       </section>
@@ -293,7 +299,7 @@
            SLIDE 04 — LITERATURE REVIEW (1/2): STRATEGY & SDLC SELECTION
       ================================================================== -->
       <section class="slide" data-section="04 · Literature Review (1/2)"
-        data-notes="In Chapter 2, our literature review established two technical pillars. First, comparing maintenance strategies showed that while IoT predictive systems require costly sensors, a centralised Web-Based CMMS combining Corrective and Preventive schedules provides the essential digital foundation for AMKOR. Second, comparing Waterfall, Agile, and RAD justified Modified RAD for a solo FYP needing fast visual prototypes validated directly by AMKOR staff.">
+        data-notes="In Chapter 2, our literature review established two technical pillars. First, comparing maintenance approaches showed that while IoT predictive systems require costly sensors, a centralised Web-Based CMMS combining Corrective and Preventive tracking gives AMKOR immediate digital control without hardware investment. Second, comparing Waterfall, Agile, and RAD justified Modified RAD for an individual FYP requiring rapid stakeholder feedback.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -396,7 +402,7 @@
                 </div>
 
                 <div class="callout-box">
-                  <strong>Why Modified RAD for Solo FYP:</strong> Rapid visual prototypes let AMKOR staff validate workflows early (Gananjaya et al., 2024 — 86.49% UAT benchmark) without multi-role Scrum overhead (Shaker et al., 2023).
+                  <strong>Why Modified RAD for Solo FYP:</strong> Emphasises rapid visual prototypes and early stakeholder feedback loops (Gananjaya et al., 2024) without multi-team Scrum overhead (Shaker et al., 2023).
                 </div>
               </div>
             </div>
@@ -413,7 +419,7 @@
            SLIDE 05 — LITERATURE REVIEW (2/2): RELATED STUDIES & GAP MATRIX
       ================================================================== -->
       <section class="slide" data-section="05 · Literature Review (2/2)"
-        data-notes="Reviewing six recent anchor studies from 2024 to 2026 reveals a consistent gap: existing semiconductor and industrial maintenance studies heavily focus on IoT sensors, machine learning, or VR digital twins that demand expensive hardware. Meanwhile, web CMMS platforms like eShipMND target marine engineering. None provide a lightweight, zero-sensor web FMMS tailored to a Malaysian 24/7 semiconductor Facilities Department with flexible reversible status audit trails and combined Corrective + PM visibility.">
+        data-notes="Synthesizing the six core papers from our Proposal Literature Review reveals a clear gap: most semiconductor studies focus on costly IoT sensors, ML anomaly models, or VR digital twins, while web CMMS examples like eShipMND target marine operations. AMKOR needs a practical, zero-sensor Web-Based FMMS tailored to semiconductor Facilities utilities with role-scoped dashboards, reversible status audit trails, and 1-click PDF/CSV reporting.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -430,7 +436,7 @@
                   <thead>
                     <tr>
                       <th style="width:185px;">Study / Author</th>
-                      <th style="width:115px;">Domain</th>
+                      <th style="width:115px;">Paper Area</th>
                       <th>Key Capabilities &amp; Findings</th>
                       <th>Identified Gap Addressed by AMKOR FMMS</th>
                     </tr>
@@ -443,21 +449,21 @@
                       <td>Built for marine engineering &amp; spare parts; lacks semiconductor Facilities workflow &amp; reversible status audit trail.</td>
                     </tr>
                     <tr>
-                      <td><strong>Islam (2024)</strong></td>
-                      <td><span class="badge gold">Semicon PdM</span></td>
-                      <td>IoT + ML predictive framework; 87% failure accuracy, 64% downtime drop, 41% lower cost.</td>
-                      <td>Requires costly IoT sensor infrastructure &amp; ML pipelines beyond a practical no-sensor CMMS foundation.</td>
-                    </tr>
-                    <tr>
                       <td><strong>Mercado et al. (2025)</strong></td>
                       <td><span class="badge gold">Semicon IoT</span></td>
-                      <td>Industrial machine temperature dashboard (1.4s latency) with Green / Orange / Red indicators.</td>
+                      <td>Industrial machine temperature dashboard (1.4s alert latency) with Green / Orange / Red indicators.</td>
                       <td>Single-parameter temperature monitoring only; no work order lifecycle, PM scheduling, or audit PDF export.</td>
                     </tr>
                     <tr>
+                      <td><strong>Islam (2024)</strong></td>
+                      <td><span class="badge gold">Semicon PdM</span></td>
+                      <td>IoT + ML predictive framework; 87% failure accuracy, 64% downtime drop, 41% lower cost &amp; OEE tracking.</td>
+                      <td>Requires costly IoT sensor infrastructure &amp; ML pipelines beyond a practical no-sensor CMMS foundation.</td>
+                    </tr>
+                    <tr>
                       <td><strong>Lee et al. (2026)</strong></td>
-                      <td><span class="badge neutral">ATE / ML</span></td>
-                      <td>Cumulative degradation time framework with Decision Tree &amp; Random Forest anomaly alerts.</td>
+                      <td><span class="badge neutral">ATE / CDT</span></td>
+                      <td>Cumulative degradation time framework with Decision Tree &amp; Random Forest automated alert thresholds.</td>
                       <td>Targets ATE production tester boards with historical sensor datasets — not Facilities utility work orders.</td>
                     </tr>
                     <tr>
@@ -493,32 +499,32 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 06 — METHODOLOGY (1/3): BEFORE VS AFTER RAD ADAPTATION
+           SLIDE 06 — METHODOLOGY (1/3): UPLOADED RAD DIAGRAMS (BEFORE VS AFTER)
       ================================================================== -->
-      <section class="slide" data-section="06 · Methodology Update"
-        data-notes="This slide highlights a major methodological update in Chapter 4. In the original Proposal, Testing was listed as a separate Phase 4 box after User Design, and the draft still carried PHP/MySQL and 3 user roles. In our Revised Chapter 4 framework, we merged Testing directly into Phase 3 (Prototype and Test) with an explicit Stakeholder Approved decision gate bounded to 2 validated iterations (v1 Core and vN Automation), excluded Cutover as out of scope, and standardized the entire build on Next.js, Supabase, and Vercel.">
+      <section class="slide" data-section="06 · Methodology Adaptation"
+        data-notes="Slide 6 compares the original RAD model from Gananjaya et al. (2024) on the left with our Modified RAD methodology on the right. We added Knowledge Acquisition at the start for literature study and AMKOR problem framing, kept the iterative User Design loop (Prototype -> Test -> Refine) across 2 iterations (v1 Core and vN Automation), and removed Cutover because full factory-wide cutover is outside FYP scope.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
-              <div class="kicker">06 · Research Methodology (1 of 3) · Key Update</div>
-              <h2 class="slide-title">Refining Standard RAD into a 4-Phase, 2-Iteration Framework</h2>
+              <div class="kicker">06 · Research Methodology (1 of 3) · RAD Adaptation</div>
+              <h2 class="slide-title">Adapting Gananjaya et al. (2024) RAD into Modified RAD</h2>
             </div>
-            <span class="slide-tag navy">NEW UPDATE · Ch 4 Revised</span>
+            <span class="slide-tag navy">Modified RAD · 2 Iterations</span>
           </div>
 
           <div class="slide-body">
             <div class="evo-grid">
               <article class="evo-card stagger" data-d="1">
                 <div class="evo-head">
-                  <span class="evo-title">Before · Proposal RAD Baseline (Fig 3.1)</span>
-                  <span class="badge rust">Original Draft</span>
+                  <span class="evo-title">Before · Standard RAD (Gananjaya et al., 2024)</span>
+                  <span class="badge rust">Literature Fig 2.2</span>
                 </div>
-                <div class="zoom-frame" data-zoom-src="../assets/rad-before.png" data-zoom-caption="Before: Standard RAD Baseline (Gananjaya et al., 2024 / Proposal Fig 3.1)">
-                  <img src="../assets/rad-before.png" alt="Before RAD Baseline Diagram" />
+                <div class="zoom-frame" data-zoom-src="../assets/rad-gananjaya-before.png" data-zoom-caption="Figure 2.2: Rapid Application Development (RAD) Methodology (Gananjaya et al., 2024)">
+                  <img src="../assets/rad-gananjaya-before.png" alt="Figure 2.2 Standard RAD Methodology by Gananjaya et al. 2024" />
                 </div>
                 <ul class="evo-points">
-                  <li>Unbounded prototype loop with redundant separate Test phase outside User Design.</li>
-                  <li>Early proposal draft listed legacy PHP/MySQL and 3 roles prior to AMKOR interviews.</li>
+                  <li>Starts directly at <strong>Requirement Analysis</strong> without a preliminary Knowledge Acquisition &amp; literature phase.</li>
+                  <li>Ends with <strong>Cutover</strong> (full factory rollout &amp; formal acceptance testing), which is outside FYP scope.</li>
                 </ul>
               </article>
 
@@ -528,23 +534,23 @@
 
               <article class="evo-card after stagger" data-d="3">
                 <div class="evo-head">
-                  <span class="evo-title">After · Revised 4-Phase Modified RAD (Ch 4)</span>
-                  <span class="badge emerald">Validated Framework</span>
+                  <span class="evo-title">After · Modified RAD Methodology (Fig 3.1)</span>
+                  <span class="badge emerald">Adapted for FMMS</span>
                 </div>
-                <div class="zoom-frame" data-zoom-src="../assets/rad-after.png" data-zoom-caption="After: Revised 4-Phase Modified RAD Framework with 2 Iterations (v1 Core → vN Automation)">
-                  <img src="../assets/rad-after.png" alt="After Revised Modified RAD Diagram" />
+                <div class="zoom-frame" data-zoom-src="../assets/rad-modified-after.png" data-zoom-caption="Figure 3.1: Modified Rapid Application Development (RAD) Methodology for AMKOR FMMS">
+                  <img src="../assets/rad-modified-after.png" alt="Figure 3.1 Modified RAD Methodology" />
                 </div>
                 <ul class="evo-points">
-                  <li><strong>Merged Test into Phase 3 (User Design + Test)</strong> with explicit <em>Stakeholder Approved?</em> gate across <strong>2 iterations</strong> (v1 Core → vN Automation).</li>
-                  <li>Unified single production stack (<strong>Next.js + TypeScript + Supabase + Vercel</strong>) evolves directly into Phase 4 Construction; Cutover excluded.</li>
+                  <li><strong>Added Knowledge Acquisition</strong> at Phase 1 to study CMMS literature, AMKOR background &amp; problem statement.</li>
+                  <li>Retains iterative <strong>User Design (Prototype → Test → Refine)</strong> across <strong>2 iterations (v1 Core → vN Automation)</strong>, ending at <strong>Construction</strong> (Cutover excluded).</li>
                 </ul>
               </article>
             </div>
           </div>
 
           <footer class="slide-foot">
-            <span>Click either diagram to inspect full-screen · Cutover explicitly out of FYP scope</span>
-            <span>Chapter 3.1 &amp; Chapter 4 Methodology Revision</span>
+            <span>Click either diagram to inspect full-screen · Cutover explicitly excluded from FYP scope</span>
+            <span>Chapter 2.5 (Fig 2.2) &amp; Chapter 3.1 (Fig 3.1)</span>
           </footer>
         </div>
       </section>
@@ -553,7 +559,7 @@
            SLIDE 07 — METHODOLOGY (2/3): TABLE 3.1 (PART 1)
       ================================================================== -->
       <section class="slide" data-section="07 · Table 3.1 (Part 1)"
-        data-notes="Table 3.1 Part 1 covers Phase 1 Knowledge Acquisition, Phase 2 Requirements Analysis which satisfies RO1 via our AMKOR interviews and finalized SRS v1.3, and Phase 3 Iteration 1 (Prototype v1) which built and tested the 4 core tables and core modules with 6 out of 7 criteria accepted by stakeholders.">
+        data-notes="Table 3.1 Part 1 covers Phase 1 Knowledge Acquisition, Phase 2 Requirements Analysis which satisfies RO1 via our AMKOR interviews and finalized SRS v1.3, and Phase 3 Iteration 1 (Prototype v1) which designed, built, and tested the 4 core tables and core modules with 6 out of 7 criteria accepted by AMKOR staff.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -589,7 +595,7 @@
                       </td>
                       <td>
                         <ol>
-                          <li>Google Scholar &amp; UiTM Library</li>
+                          <li>Google Scholar, Scopus &amp; UiTM Library</li>
                           <li>Document analysis</li>
                           <li>draw.io</li>
                           <li>MS Word / Google Docs</li>
@@ -598,7 +604,7 @@
                       <td>
                         <ol>
                           <li>Project title &amp; scope</li>
-                          <li>Literature review matrix</li>
+                          <li>Summarised literature review</li>
                           <li>Problem statement</li>
                           <li>Proposal Report (Ch 1–3)</li>
                         </ol>
@@ -639,7 +645,7 @@
                     </tr>
 
                     <tr class="iter-band">
-                      <td colspan="5">Phase 3 — 1st Iteration: User Design &amp; Test (Prototype v1 — Core Modules)</td>
+                      <td colspan="5">Phase 3 — 1st Iteration: User Design (Prototype, Test &amp; Refine — Prototype v1 Core Modules)</td>
                     </tr>
 
                     <tr>
@@ -690,7 +696,7 @@
            SLIDE 08 — METHODOLOGY (3/3): TABLE 3.1 (PART 2)
       ================================================================== -->
       <section class="slide" data-section="08 · Table 3.1 (Part 2)"
-        data-notes="Table 3.1 Part 2 shows Iteration 2 (Prototype vN) and Phase 4 Construction. Based on Iteration 1 feedback, Iteration 2 added PM Schedules, In-App Notifications, Search/Filter, Combined Corrective + Preventive Dashboard, and 1-click PDF/CSV export, expanding our database from 4 to 6 tables. In Phase 4 Construction, note the explicit correction from proposal draft PHP/MySQL to our production Next.js, TypeScript, Supabase, jsPDF, and Vercel stack achieving RO3.">
+        data-notes="Table 3.1 Part 2 shows Iteration 2 (Prototype vN) and Phase 4 Construction. Based on Iteration 1 user feedback, Iteration 2 added PM Schedules, In-App Notifications, Search/Filter, Combined Corrective + Preventive Dashboard, and 1-click PDF/CSV export, expanding our database from 4 to 6 tables. In Phase 4 Construction, note the explicit technology update from proposal draft PHP/MySQL/XAMPP to our live Next.js, TypeScript, Supabase, jsPDF, and Vercel stack achieving RO3.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -715,17 +721,17 @@
                   </thead>
                   <tbody>
                     <tr class="iter-band">
-                      <td colspan="5">Phase 3 — 2nd Iteration: User Design &amp; Test (Prototype vN — Automation &amp; Reporting Modules)</td>
+                      <td colspan="5">Phase 3 — 2nd Iteration: User Design (Prototype, Test &amp; Refine — Prototype vN Automation Modules)</td>
                     </tr>
 
                     <tr>
-                      <td class="phase-col">Iteration 2:<br />Prototype vN &amp; UAT</td>
+                      <td class="phase-col">Iteration 2:<br />Prototype vN &amp; Test</td>
                       <td>
                         <ol>
                           <li>Refine System Architecture &amp; expand Domain Class Diagram (<strong>4 → 6 tables</strong>: +<code>pm_schedules</code>, +<code>notifications</code>).</li>
                           <li>Refine UI wireframes with Amkor Navy/Cream/Gold theme &amp; in-page modals.</li>
                           <li>Develop Prototype vN (PM Scheduler, In-App Alerts, Combined Dashboard, 10/page pagination, PDF/CSV export).</li>
-                          <li>Conduct 10-case UAT &amp; Stakeholder Validation Checklist; update SDD.</li>
+                          <li>Test Prototype vN with AMKOR staff, gather validation feedback &amp; update SDD.</li>
                         </ol>
                       </td>
                       <td>
@@ -742,7 +748,7 @@
                           <li>Refined Arch &amp; 6-Table DCD (Fig 4.9)</li>
                           <li>Refined UI Wireframes (Fig 4.10)</li>
                           <li>Working Prototype vN (UC1–UC7)</li>
-                          <li>UAT &amp; Validation results</li>
+                          <li>Stakeholder feedback summary (vN)</li>
                           <li>Updated SDD</li>
                         </ol>
                       </td>
@@ -795,7 +801,7 @@
           </div>
 
           <footer class="slide-foot">
-            <span>Note: Proposal Ch 3 draft PHP/MySQL corrected to Next.js + Supabase + Vercel across Ch 4 &amp; SRS v1.3</span>
+            <span>Update Highlight: Proposal Ch 3 draft PHP/MySQL/XAMPP upgraded to Next.js + Supabase + Vercel</span>
             <span>Chapter 3 &amp; 4 · Tables 4.15 &amp; 4.21</span>
           </footer>
         </div>
@@ -805,7 +811,7 @@
            SLIDE 09 — CHAPTER 4 FINDINGS (1/2): INTERVIEWS & USE CASE DIAGRAM
       ================================================================== -->
       <section class="slide" data-section="09 · Ch 4: Use Case Findings"
-        data-notes="Moving to Chapter 4 Findings. From our Preliminary (PQ1–PQ14) and Structured (SQ1–SQ10) interviews with a 30-year veteran from AMKOR Facilities Department, we applied 4-step Keyword Extraction and Traceability Mapping to derive 11 Functional Requirements and 4 Non-Functional Requirements. Every requirement maps cleanly into 7 Use Cases across 2 actors — Supervisor and Engineer — as shown in our finalized Use Case Diagram on the right, which you can click to inspect full-screen.">
+        data-notes="Moving to Chapter 4 Findings. From our Preliminary (PQ1–PQ14) and Structured (SQ1–SQ10) interviews with a 30-year veteran from AMKOR Facilities Department, we applied 4-step Keyword Extraction and Traceability Mapping to derive 11 Functional Requirements and 4 Non-Functional Requirements. Every requirement maps cleanly into 7 Use Cases across 2 actors — Supervisor and Engineer — as shown in our finalized Use Case Diagram on the right.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -875,7 +881,7 @@
            SLIDE 10 — CHAPTER 4 FINDINGS (2/2): ARCHITECTURE & 6-TABLE DB
       ================================================================== -->
       <section class="slide" data-section="10 · Ch 4: Prototype vN Findings"
-        data-notes="Slide 10 highlights our key technical findings from Phase 3 Prototype and Test. After Iteration 1 passed 6 of 7 criteria, AMKOR requested 5 specific additions: PM Scheduling, In-App Notifications, PDF/CSV Export, Search/Filter, and Combined Corrective + Preventive Dashboard. In Iteration 2, we expanded our architecture with a daily PM next_due_date service and single-file jsPDF export engine, and grew our Supabase schema from 4 core tables to 6 core tables enforced by Row Level Security.">
+        data-notes="Slide 10 highlights our key technical findings from Phase 3 User Design (Prototype & Test). After Iteration 1 passed 6 of 7 criteria, AMKOR requested 5 specific additions: PM Scheduling, In-App Notifications, PDF/CSV Export, Search/Filter, and Combined Corrective + Preventive Dashboard. In Iteration 2, we expanded our architecture with a daily PM next_due_date service and single-file jsPDF export engine, and grew our Supabase schema from 4 core tables to 6 core tables enforced by Row Level Security.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -914,7 +920,7 @@
                 <article class="narrative-card stagger" data-d="2">
                   <h3 class="narrative-h">1. Iteration 1 Feedback → 5 Automation Additions</h3>
                   <p class="narrative-p">
-                    Test Prototype v1 validated Work Orders, flexible status revert, audit trail &amp; colour-coded cards (6/7 passed), triggering 5 Iteration 2 modules: <strong>PM Scheduler</strong>, <strong>In-App Alerts</strong>, <strong>1-Click PDF/CSV</strong>, <strong>Search/Filter</strong>, and <strong>Combined Dashboard</strong> (Table 4.13).
+                    Prototype v1 testing validated Work Orders, flexible status revert, audit trail &amp; colour-coded cards (6/7 passed), triggering 5 Iteration 2 modules: <strong>PM Scheduler</strong>, <strong>In-App Alerts</strong>, <strong>1-Click PDF/CSV</strong>, <strong>Search/Filter</strong>, and <strong>Combined Dashboard</strong> (Table 4.13).
                   </p>
                 </article>
 
@@ -1055,39 +1061,39 @@
            SLIDE 12 — CURRENT STATE (2/2): SCHEDULE, READINESS & NEXT STEPS
       ================================================================== -->
       <section class="slide" data-section="12 · Current State (2/2)"
-        data-notes="To conclude, Slide 12 gives an honest readiness snapshot. Our web system covering all 7 Use Cases is 95% ready and live on Vercel, SRS v1.3 is 100% finalized with all 17 UML/UI figures, Thesis Chapters 1–4 are 85% complete pending final empirical UAT evidence, and all core SDD diagrams are ready for full write-up. Our immediate next steps are completing final AMKOR stakeholder UAT sign-off, finalizing SDD and Chapter 5, and preparing our FYP Exhibition walkthrough. Thank you Ts. Dr. Maslina and Madam Fauziah — I welcome your feedback and questions.">
+        data-notes="To conclude, Slide 12 gives an honest readiness snapshot aligned with our Mar 2026 to Jan 2027 Gantt Chart. Our web system covering all 7 Use Cases is 95% ready and live on Vercel, SRS v1.3 is 100% finalized with 17 UML/UI figures, Thesis Chapters 1–4 are 82% complete pending final stakeholder feedback evidence and Chapter 5, and all core SDD diagrams are ready for full write-up. Our focus next is finalizing Prototype vN stakeholder validation, SDD, Thesis Ch 1–5, and Exhibition prep. Thank you Ts. Dr. Maslina and Madam Fauziah — I welcome your feedback and questions.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
               <div class="kicker">12 · Current State of the Project (2 of 2)</div>
               <h2 class="slide-title">Schedule Progress, Deliverable Readiness &amp; Final Sprint</h2>
             </div>
-            <span class="slide-tag highlight">On Track for Final Exhibition</span>
+            <span class="slide-tag highlight">On Track · Mar '26 – Jan '27</span>
           </div>
 
           <div class="slide-body">
             <div class="gantt-widget stagger" data-d="1">
               <div class="gantt-head">
-                <span class="gantt-title">Project Schedule Tracker (Mar '26 → Dec '26 · Modified RAD)</span>
+                <span class="gantt-title">Project Schedule Tracker (Mar '26 → Jan '27 · Modified RAD)</span>
                 <button class="gantt-btn" type="button"
                   data-zoom-src="../assets/gantt-chart.png"
-                  data-zoom-caption="AMKOR FMMS Full Project Execution Gantt Chart (Mar – Dec 2026)">
+                  data-zoom-caption="AMKOR FMMS Full Project Execution Gantt Chart (Mar 2026 – Jan 2027)">
                   View Full Gantt Chart ↗
                 </button>
               </div>
               <div class="milestone-track">
                 <div class="ms-node done">
-                  <div class="ms-period"><span>Mar–Jun '26</span><span>✓</span></div>
+                  <div class="ms-period"><span>Mar–Jul '26</span><span>✓</span></div>
                   <div class="ms-name">Phase 1 · Knowledge</div>
                   <div class="ms-sub">Proposal Ch 1–3 &amp; CMMS literature review</div>
                 </div>
                 <div class="ms-node done">
-                  <div class="ms-period"><span>Jun–Aug '26</span><span>✓</span></div>
+                  <div class="ms-period"><span>Jun–Jul '26</span><span>✓</span></div>
                   <div class="ms-name">Phase 2 · Analysis</div>
                   <div class="ms-sub">AMKOR PQ/SQ interviews, UC1–7 &amp; SRS v1.3</div>
                 </div>
                 <div class="ms-node done">
-                  <div class="ms-period"><span>Aug–Oct '26</span><span>✓</span></div>
+                  <div class="ms-period"><span>Sep–Oct '26</span><span>✓</span></div>
                   <div class="ms-name">Phase 3 · Iter 1 (v1)</div>
                   <div class="ms-sub">4-table core prototype &amp; 6/7 user test pass</div>
                 </div>
@@ -1097,9 +1103,9 @@
                   <div class="ms-sub">6-table vN live on Vercel · Progress Eval</div>
                 </div>
                 <div class="ms-node">
-                  <div class="ms-period"><span>Final Sprint</span><span>NEXT</span></div>
-                  <div class="ms-name">UAT, SDD &amp; Exhibition</div>
-                  <div class="ms-sub">Final AMKOR sign-off, SDD, Ch 5 &amp; Showcase</div>
+                  <div class="ms-period"><span>Dec '26–Jan '27</span><span>NEXT</span></div>
+                  <div class="ms-name">Final Docs &amp; Exhibition</div>
+                  <div class="ms-sub">SDD, Final Report (Ch 1–5) &amp; Showcase</div>
                 </div>
               </div>
             </div>
@@ -1114,7 +1120,7 @@
                 <div class="doc-row">
                   <div class="doc-name">Web System (UC1–7)</div>
                   <div>
-                    <div class="doc-detail">Prototype vN live at <strong>fyp-fmms.vercel.app</strong> (Next.js + Supabase + RLS); pending final AMKOR UAT evidence capture.</div>
+                    <div class="doc-detail">Prototype vN live at <strong>fyp-fmms.vercel.app</strong> (Next.js + Supabase + RLS); completing final AMKOR stakeholder feedback session.</div>
                     <div class="doc-bar-wrap"><div class="doc-bar-fill" style="width:95%;"></div></div>
                   </div>
                   <span class="badge emerald" style="justify-content:center;">95% Ready</span>
@@ -1132,7 +1138,7 @@
                 <div class="doc-row">
                   <div class="doc-name">Thesis Report (Ch 1–5)</div>
                   <div>
-                    <div class="doc-detail">Chapters 1–4 updated to 4-phase RAD; inserting empirical UAT tables (4.14–4.20), figures &amp; writing Ch 5 next.</div>
+                    <div class="doc-detail">Chapters 1–4 updated to Modified RAD; inserting stakeholder feedback summary, screenshots &amp; writing Ch 5 next.</div>
                     <div class="doc-bar-wrap"><div class="doc-bar-fill gold" style="width:82%;"></div></div>
                   </div>
                   <span class="badge gold" style="justify-content:center;">82% Draft</span>
@@ -1156,12 +1162,12 @@
                 <div>
                   <div class="card-header-bar">
                     <span class="card-label">Immediate Next Steps</span>
-                    <span class="card-cite">To Exhibition</span>
+                    <span class="card-cite">To Jan '27 Exhibition</span>
                   </div>
                   <ul class="next-list">
                     <li>
                       <span class="next-num">1</span>
-                      <span><strong>Stakeholder UAT Sign-Off:</strong> Capture real AMKOR work order samples, Google Form summary &amp; 1–3s load metrics (Tables 4.14–4.20).</span>
+                      <span><strong>Stakeholder Prototype Review:</strong> Record AMKOR work order samples, Google Form feedback &amp; load-time check for Chapter 4.</span>
                     </li>
                     <li>
                       <span class="next-num">2</span>
@@ -1179,7 +1185,7 @@
                     <div class="qa-title">Thank You, Ts. Dr. Maslina</div>
                     <div class="qa-sub">Open for feedback, comments &amp; Q&amp;A</div>
                   </div>
-                  <span class="badge gold">Q&amp;A</span>
+                  <span class="badge on-navy-gold">Q&amp;A</span>
                 </div>
               </aside>
             </div>
