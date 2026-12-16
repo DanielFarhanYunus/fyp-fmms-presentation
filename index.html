@@ -304,6 +304,18 @@
       .canvas { grid-template-columns: 1fr; gap: 28px; }
       .masthead { flex-direction: column; align-items: flex-start; gap: 12px; }
     }
+    @media (max-width: 560px) {
+      .shell { padding: 18px 16px 28px; gap: 22px; }
+      .brand { gap: 10px; }
+      .brand-title { font-size: 13px; }
+      .headline { font-size: 30px; margin-bottom: 14px; }
+      .lead { font-size: 14px; margin-bottom: 20px; }
+      .author-strip { padding: 14px; gap: 12px; }
+      .author-avatar { width: 54px; height: 54px; }
+      .deck-card.primary, .deck-card.secondary { padding: 20px; }
+      .card-title { font-size: 20px; }
+      .card-foot { flex-wrap: wrap; gap: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -321,10 +333,15 @@
         </div>
       </div>
 
-      <a class="live-pill" href="https://fyp-fmms.vercel.app" target="_blank" rel="noopener noreferrer">
-        <span class="dot-live" aria-hidden="true"></span>
-        <span>Live System: fyp-fmms.vercel.app ↗</span>
-      </a>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+        <a class="live-pill" href="cinematic/script.html" style="background:rgba(255,255,255,0.1); color:#EAF4F4; border-color:rgba(234,244,244,0.28); box-shadow:none;">
+          <span>Speaker Script (15 Min) ↗</span>
+        </a>
+        <a class="live-pill" href="https://fyp-fmms.vercel.app" target="_blank" rel="noopener noreferrer">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span>Live System: fyp-fmms.vercel.app ↗</span>
+        </a>
+      </div>
     </header>
 
     <main class="canvas">

@@ -1549,18 +1549,265 @@ html, body {
 .ready-fill.green { background: #15803D; }
 .ready-fill.amber { background: #D97706; }
 
+/* ==========================================================================
+   RESPONSIVE TABLET & MOBILE VIEW (<= 1024px, <= 768px, <= 520px)
+   Desktop (> 1024px) stays 100% untouched.
+   ========================================================================== */
 @media (max-width: 1024px) {
-  .obj-scope-layout, .lr-2col, .rad-compare, .uc-layout, .evo2-grid { grid-template-columns: 1fr; }
-  .bg-stats, .ch4-metrics, .chevron-mini, .state-stepper { grid-template-columns: 1fr 1fr; }
+  .slide {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .inner {
+    height: auto;
+    min-height: 100%;
+    padding: 22px 22px 92px;
+  }
+  .slide-footer {
+    position: static;
+    margin-top: 22px;
+    padding: 10px 0 6px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cover-content, .closing-wrap {
+    height: auto;
+    min-height: calc(100dvh - 110px);
+    gap: 22px;
+  }
+
+  /* Stack multi-column slide grids cleanly */
+  .obj-scope-layout,
+  .lr-2col,
+  .rad-compare,
+  .uc-layout,
+  .evo2-grid,
+  .problem-grid,
+  .solution-grid,
+  .actors-grid,
+  .dash-split,
+  .viz-grid,
+  .prog-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .evo2-right {
+    grid-template-rows: auto auto;
+  }
+  .bg-stats,
+  .ch4-metrics,
+  .chevron-mini,
+  .state-stepper {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .rad-arrow { display: none; }
+  .chevron-flow { grid-template-columns: 1fr; }
+  .chev-step, .chev-step:first-child,
+  .cm-step, .cm-step:first-child {
+    clip-path: none;
+    padding: 12px 14px;
+    min-height: auto;
+    border-radius: 10px;
+  }
+  .hero-chiller-wrap {
+    width: 52vw;
+    opacity: 0.35;
+    right: -4vw;
+    bottom: 84px;
+  }
+  .dash-showcase { height: auto; }
+  .dash-frame,
+  .uc-diagram-frame,
+  .rad-img-box,
+  .diag-frame {
+    min-height: 240px;
+    max-height: 56vh;
+  }
+  .dash-frame img,
+  .uc-diagram-frame img,
+  .rad-img-box img,
+  .diag-frame img {
+    max-height: 52vh;
+  }
 }
 
-@media (max-width: 1024px) {
-  .problem-grid, .solution-grid, .actors-grid, .dash-split, .viz-grid, .prog-grid { grid-template-columns: 1fr; }
-  .chevron-flow { grid-template-columns: 1fr; }
-  .chev-step, .chev-step:first-child { clip-path: none; padding: 16px; min-height: auto; border-radius: 12px; }
-  .hero-chiller-wrap { width: 55vw; opacity: 0.4; }
-  .slide { overflow-y: auto; }
+@media (max-width: 768px) {
+  /* Bottom Thumb-Friendly Mobile Navigation Bar (never overlaps slide header!) */
+  .hud {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 9px 10px calc(9px + env(safe-area-inset-bottom, 0px));
+    background: rgba(9, 13, 22, 0.94);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .hud-btn {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 11px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+    white-space: nowrap;
+  }
+  .hud-btn.active {
+    background: var(--amkor-sky);
+    color: #090D16;
+    border-color: var(--amkor-sky);
+  }
+  #fsBtn { display: none; }
+  .hud-nav {
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+  }
+  .hud-arrow { width: 38px; height: 36px; font-size: 16px; }
+  .hud-count { padding: 0 9px; font-size: 11px; }
+
+  .inner {
+    padding: 18px 14px calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Typography scaled comfortably for phones */
+  .kicker { font-size: 10.5px; letter-spacing: 0.12em; margin-bottom: 6px; }
+  .display { font-size: clamp(24px, 7vw, 34px); line-height: 1.08; }
+  .display-xl { font-size: clamp(42px, 13vw, 68px); }
+  .cover-title-project { font-size: clamp(26px, 7.2vw, 38px); line-height: 1.08; }
+  .subtext { font-size: 14.5px; line-height: 1.5; }
+  .slide-top { align-items: flex-start; gap: 10px; }
+  .update-pill, .pill-blue, .pill-dark-chip { font-size: 10px; padding: 5px 10px; }
+
+  /* Slide 01 Cover on mobile */
+  .hero-behind-word {
+    font-size: 28vw;
+    top: 4%;
+    right: -2%;
+    opacity: 0.55;
+  }
+  .hero-chiller-wrap {
+    width: 68vw;
+    opacity: 0.24;
+    bottom: 90px;
+    right: -10vw;
+  }
+  .cover-presenter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+  }
+  .presenter-avatar { width: 72px; height: 72px; }
+  .presenter-meta-grid { gap: 8px 16px; }
+  .cm-v { font-size: 12.5px; }
+
+  /* Slide 02 Manual Artifacts: convert overlapping collage into clean readable cards */
+  .cutout-stage {
+    height: auto !important;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .cutout-card {
+    position: static;
+    width: 100%;
+    transform: none !important;
+    padding: 14px 16px;
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  }
+  .pain-item { grid-template-columns: 36px 1fr; gap: 12px; padding: 12px 14px; }
+  .pain-t { font-size: 14.5px !important; line-height: 1.38; }
+
+  /* Slide 03 Objectives & Scope */
+  .aim-panel { padding: 16px; }
+  .ro-row { grid-template-columns: 1fr !important; gap: 6px; padding: 11px 13px !important; font-size: 13.5px !important; }
+  .ro-tag { display: inline-block; width: fit-content; padding: 3px 10px; }
+  .scope-2x2 { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .sc-card { padding: 15px 16px; }
+
+  /* Slides 04, 05 & 07 Academic Tables -> Clean Mobile Stacked Cards (zero sideways squish!) */
+  .tbl-card { padding: 12px !important; }
+  .ed-table, .ed-table tbody, .ed-table tr, .ed-table td {
+    display: block;
+    width: 100% !important;
+  }
+  .ed-table thead { display: none; }
+  .ed-table tr {
+    background: #F8FAFC;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .ed-table tr:last-child { margin-bottom: 0; }
+  .ed-table td,
+  .ed-table.t31 td {
+    padding: 9px 12px !important;
+    border-bottom: 1px solid #E2E8F0;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+  }
+  .ed-table td:last-child { border-bottom: 0; }
+  .ed-table td.sel { background: #EAF2FA; }
+  .ed-table.t31 td:nth-child(1) {
+    background: var(--dark-bg);
+    color: var(--white);
+    font-size: 13.5px !important;
+  }
+  .ed-table.t31 td:nth-child(2)::before { content: "ACTIVITIES"; display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--amkor-blue); margin-bottom: 4px; }
+  .ed-table.t31 td:nth-child(3)::before { content: "TOOLS / TECHNIQUES"; display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--amkor-blue); margin-bottom: 4px; }
+  .ed-table.t31 td:nth-child(4)::before { content: "DELIVERABLES"; display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--amkor-blue); margin-bottom: 4px; }
+  .ed-table.t31 td:nth-child(5)::before { content: "OBJECTIVE"; display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--amkor-blue); margin-bottom: 4px; }
+
+  /* Slide 08 Use Case & Slide 10 Dashboard */
+  .uc-grid-7 { grid-template-columns: 1fr; }
+  .dash-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .dash-tab { flex-shrink: 0; }
+  .live-cta { width: 100%; }
+
+  /* Slide 11 Current State */
+  .prog-col { padding: 16px !important; }
+  .ready-top { flex-wrap: wrap; gap: 6px; font-size: 13.5px; }
+
+  /* Mobile Drawers (Speaker Notes [S] & Slide Manager [M]) sit neatly above bottom HUD */
+  .notes-panel,
+  .slides-panel {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: 58dvh;
+    padding: 14px 16px;
+  }
+  .notes-body { font-size: 14px; line-height: 1.65; }
+}
+
+@media (max-width: 520px) {
+  .bg-stats,
+  .ch4-metrics,
+  .chevron-mini,
+  .state-stepper {
+    grid-template-columns: 1fr;
+  }
+  #timerBtn { display: none; }
+  .hud-btn { padding: 0 8px; font-size: 10.5px; }
+  .amkor-badge { padding: 6px 11px; }
+  .amkor-badge img { height: 22px; }
+  .slide-footer { font-size: 10px; }
 }
 
 @page { size: 1440px 810px; margin: 0; }

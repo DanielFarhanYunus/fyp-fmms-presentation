@@ -156,6 +156,7 @@
     lastTheme = nextTheme;
 
     allSlides.forEach((s) => s.classList.toggle('active', s === nextSlide));
+    nextSlide.scrollTop = 0;
     current = next;
 
     hudCount.innerHTML = `${pad2(current + 1)} <span>/ ${pad2(total)}</span>`;
@@ -247,10 +248,12 @@
     }
   }, { passive: true });
 
-  // Gentle scroll-wheel slide navigation
+  // Gentle scroll-wheel slide navigation (disabled when active slide scrolls vertically on mobile/tablet)
   let wheelLock = false;
   window.addEventListener('wheel', (e) => {
     if (lightbox.classList.contains('open') || slidesPanel?.classList.contains('open') || wheelLock) return;
+    const activeSlide = visibleSlides[current];
+    if (activeSlide && activeSlide.scrollHeight > activeSlide.clientHeight + 8) return;
     if (Math.abs(e.deltaY) < 28) return;
     wheelLock = true;
     if (e.deltaY > 0) goTo(current + 1);
