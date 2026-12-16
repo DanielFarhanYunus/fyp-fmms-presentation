@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSP650 Speaker Script — Muhammad Daniel Farhan (FMMS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B1F3F;
+      --blue: #00468C;
+      --gold: #C9A55C;
+      --cream: #F9F6EF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --font-size: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #F4F6FA;
+      color: var(--ink);
+      line-height: 1.72;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 31, 63, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand strong { font-size: 14px; letter-spacing: 0.02em; }
+    .brand span { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #CBD5E1; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: rgba(255,255,255,0.2); }
+    .btn.gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .btn.gold:hover { background: #b89248; }
+    .btn.warn { background: #F59E0B; color: #0B1F3F; border-color: #F59E0B; }
+    .btn.over { background: #EF4444; color: #fff; border-color: #EF4444; }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 22px 16px 80px;
+    }
+    .meta-card {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--gold);
+    }
+    .meta-card h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px 18px;
+      font-size: 13px;
+      color: #E2E8F0;
+      margin-top: 10px;
+    }
+    .meta-grid strong { color: var(--gold); }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .jump-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .jump-pill:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .jump-pill.opt { opacity: 0.65; border-style: dashed; }
+
+    .slide-card {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(11, 31, 63, 0.05);
+      scroll-margin-top: 76px;
+    }
+    .slide-card.optional {
+      border-style: dashed;
+      background: #FAFBFD;
+    }
+    .slide-card.done { opacity: 0.52; }
+    .sc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .sc-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .sc-num.opt { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+    .sc-title {
+      margin: 6px 0 0;
+      font-size: 18px;
+      color: var(--navy);
+    }
+    .sc-time {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .done-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-size: 11px;
+      color: #059669;
+      user-select: none;
+    }
+    .script-body {
+      font-size: var(--font-size);
+      color: #0F172A;
+    }
+    .script-body p { margin: 0 0 13px; }
+    .script-body p:last-child { margin-bottom: 0; }
+    .script-body ul, .script-body ol {
+      margin: 0 0 13px;
+      padding-left: 24px;
+    }
+    .script-body li { margin-bottom: 6px; }
+    .cue {
+      background: #FFFBEB;
+      border-left: 4px solid #F59E0B;
+      color: #92400E;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: calc(var(--font-size) * 0.84);
+      font-weight: 600;
+      margin: 12px 0;
+    }
+    .qa-card {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-top: 26px;
+    }
+    .qa-card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--gold);
+    }
+    .qa-item {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .qa-item:last-child { margin-bottom: 0; }
+    .qa-q { font-weight: 700; color: #93C5FD; margin-bottom: 6px; font-size: 15px; }
+    .qa-a { font-size: calc(var(--font-size) * 0.9); color: #F1F5F9; margin: 0; }
+
+    body.dark {
+      background: #0B1220;
+      color: #F1F5F9;
+    }
+    body.dark .slide-card {
+      background: #111827;
+      border-color: #1E293B;
+    }
+    body.dark .slide-card.optional { background: #0F172A; }
+    body.dark .sc-head { border-color: #1E293B; }
+    body.dark .sc-title { color: #F8FAFC; }
+    body.dark .script-body { color: #E2E8F0; }
+    body.dark .jump-pill { background: #1E293B; border-color: #334155; color: #E2E8F0; }
+    body.dark .cue { background: rgba(245, 158, 11, 0.14); color: #FCD34D; }
+
+    @media print {
+      .topbar, .jump-bar, .done-chk { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .wrap { max-width: 100%; padding: 0; }
+      .slide-card, .meta-card, .qa-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #CBD5E1;
+      }
+      .meta-card, .qa-card { background: #F8FAFC !important; color: #0F172A !important; }
+      .meta-grid, .qa-a { color: #1E293B !important; }
+      .qa-q { color: #00468C !important; }
+      .qa-item { background: #fff !important; border-color: #CBD5E1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>CSP650 Speaker Script · AMKOR FMMS</strong>
+      <span>Muhammad Daniel Farhan (2025119525) · Solo Presenter</span>
+    </div>
+    <div class="controls">
+      <a class="btn" href="./">&#8592; Slides</a>
+      <button class="btn" id="fontDown" type="button" title="Smaller text">A-</button>
+      <button class="btn" id="fontUp" type="button" title="Larger text">A+</button>
+      <button class="btn" id="darkBtn" type="button">Dark</button>
+      <button class="btn" id="timerBtn" type="button" title="Click Start/Pause · Double-click Reset">15:00</button>
+      <button class="btn gold" onclick="window.print()" type="button">Print / PDF</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="meta-card">
+      <h1>Development of Facilities Maintenance Management System (FMMS) with Dashboard Capability</h1>
+      <div class="meta-grid">
+        <div><strong>Presenter:</strong> Muhammad Daniel Farhan bin Ahmad Yunus (2025119525)</div>
+        <div><strong>Supervisor:</strong> Madam Fauziah binti Ahmad</div>
+        <div><strong>Examiner:</strong> Ts. Dr. Maslina Binti Abdul Aziz</div>
+        <div><strong>Duration:</strong> 15 Minutes (11 Active Slides + Slide 09 Optional)</div>
+      </div>
+    </section>
+
+    <nav class="jump-bar" aria-label="Jump to slide script">
+      <a class="jump-pill" href="#s1">01 Cover</a>
+      <a class="jump-pill" href="#s2">02 Background</a>
+      <a class="jump-pill" href="#s3">03 Objectives</a>
+      <a class="jump-pill" href="#s4">04 LR (1/2)</a>
+      <a class="jump-pill" href="#s5">05 LR (2/2)</a>
+      <a class="jump-pill" href="#s6">06 RAD Diagram</a>
+      <a class="jump-pill" href="#s7">07 Table 3.1</a>
+      <a class="jump-pill" href="#s8">08 Ch4 Use Case</a>
+      <a class="jump-pill opt" href="#s9">09 v1→v2 (Hidden)</a>
+      <a class="jump-pill" href="#s10">10 Live System</a>
+      <a class="jump-pill" href="#s11">11 Current State</a>
+      <a class="jump-pill" href="#s12">12 Closing</a>
+      <a class="jump-pill" href="#qa">Q&amp;A</a>
+    </nav>
+
+    <!-- SLIDE 01 -->
+    <article class="slide-card" id="s1">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num">Slide 01</span>
+          <h2 class="sc-title">Title &amp; Supervisor Name</h2>
+        </div>
+        <div class="sc-time">
+          <span>0:00 – 1:00 · 1 min</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>Assalamualaikum warahmatullahi wabarakatuh, and a very good day to my examiner, <strong>Ts. Dr. Maslina Binti Abdul Aziz</strong>, and my project supervisor, <strong>Madam Fauziah binti Ahmad</strong>.</p>
+        <p>My name is <strong>Muhammad Daniel Farhan bin Ahmad Yunus</strong>, student ID 2025119525, from the Bachelor of Information Systems (Hons.) Information Systems Engineering programme.</p>
+        <p>Today, I am pleased to present my CSP650 Project Progress for the <strong>Development of Facilities Maintenance Management System (FMMS) with Dashboard Capability for AMKOR Technology Malaysia Sdn. Bhd.</strong>, located in Telok Panglima Garang, Selangor.</p>
+        <p>Throughout this 15-minute presentation, I will not only walk through my background, literature review, and methodology, but also highlight <strong>three major new findings and updates</strong>:</p>
+        <ol>
+          <li>Simplifying the system to <strong>2 real plant roles</strong>,</li>
+          <li>Upgrading my technology stack to <strong>Next.js, Supabase, and Vercel</strong>, and</li>
+          <li>Expanding my database from <strong>4 to 6 tables</strong> into a live, working <strong>Prototype v2</strong>.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- SLIDE 02 -->
+    <article class="slide-card" id="s2">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num">Slide 02</span>
+          <h2 class="sc-title">Background of Study &amp; Problem Statement</h2>
+        </div>
+        <div class="sc-time">
+          <span>1:00 – 2:30 · 1.5 min</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>I will begin with the Background of Study and Problem Statement.</p>
+        <p>AMKOR Technology Malaysia is a major semiconductor assembly and test plant operating 24 hours a day, 7 days a week across three shifts. Its Facilities Department manages hundreds of critical plant utility units — including Chillers, Cooling Towers, Air Compressors, Air Handling Units, Vacuum Pumps, Generators, and Scrubbers. As noted by Islam (2024), <strong>30 to 45 percent</strong> of semiconductor plant downtime is caused by unplanned equipment failures, where even a single hour of downtime can cost thousands of ringgit.</p>
+        <p>However, despite being a high-tech facility, maintenance tracking at AMKOR is still heavily manual — as illustrated on the right, staff still rely on physical control-room logbooks, paper breakdown forms, informal WhatsApp chats, and phone calls.</p>
+        <p>From my interviews with AMKOR staff, this creates three clear pain points:</p>
+        <ul>
+          <li>First, <strong>no central history</strong> — technicians write on paper and supervisors re-type into Excel, causing double work and wasting <strong>30 to 120 minutes</strong> just to dig up old repair records.</li>
+          <li>Second, supervisors have <strong>no real-time visibility</strong> across shifts, so delays and preventive maintenance schedules are easily missed.</li>
+          <li>And third, breakdown response slows down and audit trails remain incomplete.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SLIDE 03 -->
+    <article class="slide-card" id="s3">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num">Slide 03</span>
+          <h2 class="sc-title">Aim, Project Objectives &amp; Scope</h2>
+        </div>
+        <div class="sc-time">
+          <span>2:30 – 3:45 · 1.25 min</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>To address these issues, my <strong>Project Aim</strong> is to develop a web-based Facilities Maintenance Management System that centralises maintenance records, provides real-time work order visibility, and replaces AMKOR's manual paper and Excel tracking.</p>
+        <p>I have three clear objectives defined in Chapter 1:</p>
+        <ul>
+          <li><strong>Objective 1:</strong> To identify the requirements of the Facilities Maintenance Management System for AMKOR Technology Malaysia.</li>
+          <li><strong>Objective 2:</strong> To design the system with dashboard capability.</li>
+          <li><strong>Objective 3:</strong> To develop the system with dashboard capability.</li>
+        </ul>
+        <p>On the right, my <strong>Organisational Scope</strong> focuses on AMKOR's Facilities Department in Kuala Langat; my <strong>Functional Scope</strong> covers the centralised database, real-time dashboard, maintenance history, preventive schedules, and one-click PDF/CSV reporting; and my <strong>Methodology Scope</strong> follows Modified Rapid Application Development up to the Construction phase — excluding factory Cutover and formal User Acceptance Testing.</p>
+        <div class="cue">ACTION: Point to Gold Card 04 (New Chapter 4 Scope Update)</div>
+        <p>I would like to highlight a key <strong>Chapter 4 scope update</strong> in Card 4: after interviewing AMKOR staff, I simplified the user roles from 3 draft roles down to <strong>2 real roles — Supervisor and Engineer</strong> — because engineers handle on-site repairs directly. I also scoped equipment strictly to the <strong>7 Facilities utility categories</strong>, excluding Internet of Things sensors, Artificial Intelligence, and production-line machines.</p>
+      </div>
+    </article>
+
+    <!-- SLIDE 04 -->
+    <article class="slide-card" id="s4">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num">Slide 04</span>
+          <h2 class="sc-title">Literature Review Table (1 of 2)</h2>
+        </div>
+        <div class="sc-time">
+          <span>3:45 – 5:00 · 1.25 min</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>Moving to Chapter 2, Slides 4 and 5 summarise my Literature Review across six core studies.</p>
+        <p>First, <strong>Enchev et al. (2025)</strong> developed a three-layer web-based maintenance system called <em>eShipMND</em> with a centralised database, role-based access control, and a dashboard showing Key Performance Indicators. This directly validates replacing paper logs with a centralised web platform.</p>
+        <p>Second, <strong>Mercado et al. (2025)</strong> built a semiconductor monitoring dashboard with 1.4-second alert latency and three-colour visual indicators. I directly adopted this colour-coding standard across my entire FMMS dashboard: <strong>Green</strong> for completed on time, <strong>Yellow or Amber</strong> for in progress approaching the deadline, and <strong>Red</strong> for overdue tasks.</p>
+        <p>Third, <strong>Gananjaya et al. (2024)</strong> demonstrated the effectiveness of Rapid Application Development with iterative user feedback, achieving an 86.49 percent satisfaction score. Together with Shaker et al. (2023), this justifies choosing Rapid Application Development over rigid Waterfall or team-heavy Agile for an individual Final Year Project.</p>
+      </div>
+    </article>
+
+    <!-- SLIDE 05 -->
+    <article class="slide-card" id="s5">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num">Slide 05</span>
+          <h2 class="sc-title">Literature Review Table (2 of 2)</h2>
+        </div>
+        <div class="sc-time">
+          <span>5:00 – 6:15 · 1.25 min</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>Continuing my Literature Review on Slide 5, I examined three more recent semiconductor and facilities studies:</p>
+        <p><strong>Islam (2024)</strong> proposed an Internet of Things and Machine Learning predictive maintenance framework achieving 87 percent failure accuracy and 64 percent downtime reduction — however, it requires expensive physical sensor infrastructure that is beyond a practical student project scope.</p>
+        <p>Similarly, <strong>Lee et al. (2026)</strong> used Cumulative Degradation Time and Machine Learning models for semiconductor test boards, and <strong>Le et al. (2026)</strong> classified 29 facility electrical appliances using voltage-current signatures — both are strong in analytics, but neither manages day-to-day maintenance work orders, preventive schedules, or audit exports.</p>
+        <p>Therefore, the <strong>Research Gap</strong> I identified is very clear: AMKOR Facilities needs a practical, <strong>zero-sensor web-based maintenance system</strong> that unites Corrective Work Orders, Preventive Maintenance Schedules, reversible audit trails, and one-click PDF and CSV reporting without requiring costly hardware sensors.</p>
+      </div>
+    </article>
+
+    <!-- SLIDE 06 -->
+    <article class="slide-card" id="s6">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num">Slide 06</span>
+          <h2 class="sc-title">Research Methodology (1 of 2): RAD Adaptation</h2>
+        </div>
+        <div class="sc-time">
+          <span>6:15 – 7:30 · 1.25 min</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>Next, I will explain how I adapted my Research Methodology in Chapter 3.</p>
+        <p>On the left is the standard Rapid Application Development model by <strong>Gananjaya et al. (2024)</strong>, which starts directly at Requirement Analysis and ends with Cutover.</p>
+        <p>On the right is my <strong>Modified Rapid Application Development methodology (Figure 3.1)</strong>. I made two deliberate modifications to suit an individual academic Final Year Project:</p>
+        <ul>
+          <li>First, I added <strong>Knowledge Acquisition</strong> at Phase 1 so I could formally complete my literature review, AMKOR background study, and problem framing before gathering requirements.</li>
+          <li>Second, I kept the iterative User Design loop — Prototype, Test, and Refine — across <strong>two full iterations (Prototype v1 and Prototype v2)</strong>, and ended at the <strong>Construction</strong> phase, explicitly excluding factory Cutover and formal User Acceptance Testing.</li>
+        </ul>
+        <div class="cue">ACTION: Click either diagram if the examiner asks to inspect full-screen.</div>
+      </div>
+    </article>
+
+    <!-- SLIDE 07 -->
+    <article class="slide-card" id="s7">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num">Slide 07</span>
+          <h2 class="sc-title">Research Methodology Table (Table 3.1)</h2>
+        </div>
+        <div class="sc-time">
+          <span>7:30 – 8:45 · 1.25 min</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>Slide 7 presents <strong>Table 3.1</strong> from Chapter 3, mapping every phase directly to its activities, tools, deliverables, and Project Objectives.</p>
+        <ul>
+          <li><strong>Knowledge Acquisition</strong> established Chapters 1 to 3.</li>
+          <li><strong>Requirements Analysis</strong> achieved <strong>Objective 1</strong> through structured AMKOR interviews, my Use Case Diagram, and the Software Requirements Specification.</li>
+          <li><strong>Phase 3 User Design</strong> achieved <strong>Objective 2</strong> across two rounds: Iteration 1 designed and tested Prototype v1, while Iteration 2 refined the architecture and wireframes into Prototype v2.</li>
+          <li>Finally, <strong>Construction</strong> achieves <strong>Objective 3</strong> by developing the operational database, front-end and back-end logic, interactive dashboard, and reporting module.</li>
+        </ul>
+        <div class="cue">ACTION: Point to top gold badge &amp; Construction row (Stack Update)</div>
+        <p>I would like to emphasize one key <strong>technology update</strong>: I upgraded the implementation stack from the earlier draft of PHP, MySQL, and XAMPP to a modern single-codebase stack — <strong>Next.js with TypeScript, Tailwind CSS, Supabase PostgreSQL, jsPDF for single-file PDF generation, and Vercel Cloud Hosting</strong> — giving AMKOR 1-to-3 second loading speed, built-in Row Level Security, and 24/7 cloud accessibility.</p>
+      </div>
+    </article>
+
+    <!-- SLIDE 08 -->
+    <article class="slide-card" id="s8">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num">Slide 08</span>
+          <h2 class="sc-title">Chapter 4 Findings: Interviews &amp; Use Case Diagram</h2>
+        </div>
+        <div class="sc-time">
+          <span>8:45 – 10:30 · 1.75 min</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>Now I move into my <strong>Chapter 4 Findings</strong>.</p>
+        <p>I conducted Preliminary and Structured Interviews with a <strong>30-year veteran</strong> from the AMKOR Facilities Department. Four crucial operational requirements emerged from those sessions:</p>
+        <ol>
+          <li>There is <strong>no public self-registration</strong> — only the Supervisor creates user accounts.</li>
+          <li>Work orders use <strong>3 statuses</strong> (Pending, In Progress, Completed), and staff must be allowed to <strong>revert a status</strong> if an issue recurs, provided they enter a mandatory reason automatically logged in the audit trail.</li>
+          <li>Uploading a breakdown photo on-site must be <strong>optional</strong> so engineers are never blocked from submitting a report.</li>
+          <li>Notifications must be <strong>in-app only</strong>, replacing messy WhatsApp chats.</li>
+        </ol>
+        <div class="cue">HIGHLIGHT SECTION 4.2.4 — REQUIREMENTS DERIVATION TECHNIQUES</div>
+        <p>Importantly, my requirements were not assumed — in <strong>Section 4.2.4</strong>, I derived them systematically using two formal Requirements Engineering techniques:</p>
+        <ul>
+          <li><strong>User Goal Technique:</strong> Identifies the 2 user roles (Supervisor and Engineer) and maps each actor's daily operational goals and interview keywords directly to traceable requirements.</li>
+          <li><strong>Create, Read, Update, and Delete Technique (Table 4.4):</strong> Evaluates all 6 core data entities across every data operation by role — preventing missing functions and enforcing strict audit integrity (for example, <code>work_orders</code> cannot be deleted, and <code>status_history</code> is read-only once generated).</li>
+        </ul>
+        <p>Combining both techniques produced <strong>11 Functional Requirements and 4 Non-Functional Requirements</strong>, mapped cleanly into the <strong>2-Actor, 7-Use-Case Diagram</strong> on the right. The <strong>Supervisor</strong> accesses all 7 Use Cases, while the <strong>Engineer</strong> is strictly scoped to Log In, Manage Work Orders, View Notifications, and their own Dashboard view.</p>
+        <div class="cue">ACTION: Click the Use Case Diagram to zoom full-screen if Ts. Dr. Maslina wants a closer look.</div>
+      </div>
+    </article>
+
+    <!-- SLIDE 09 (OPTIONAL / HIDDEN BY DEFAULT) -->
+    <article class="slide-card optional" id="s9">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num opt">Slide 09 · Optional (Hidden by Default)</span>
+          <h2 class="sc-title">Chapter 4 Findings: Prototype v1 &rarr; v2 Evolution</h2>
+        </div>
+        <div class="sc-time">
+          <span>Use only if unhidden via [M]</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>Slide 9 shows my key technical finding during Phase 3 User Design — specifically how AMKOR stakeholder feedback upgraded <strong>Prototype v1 into Prototype v2</strong> in three simple steps.</p>
+        <ul>
+          <li><strong>Step 1:</strong> Iteration 1 built Prototype v1 using <strong>4 core database tables</strong> — <code>profiles</code>, <code>equipment</code>, <code>work_orders</code>, and <code>status_history</code>. During review, <strong>6 out of 7</strong> functional criteria passed.</li>
+          <li><strong>Step 2:</strong> AMKOR staff requested <strong>five automation additions</strong> for Iteration 2: a dedicated Preventive Maintenance scheduler, automated in-app due-date alerts (1 day before and on the due day), a combined Corrective and Preventive dashboard, search and priority filtering, and one-click PDF and CSV export.</li>
+          <li><strong>Step 3:</strong> Prototype v2 upgraded the architecture and expanded my PostgreSQL database from <strong>4 to 6 core tables</strong> by adding <code>pm_schedules</code> and <code>notifications</code>, protected by Supabase Row Level Security so engineers only see their own assigned tasks.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SLIDE 10 -->
+    <article class="slide-card" id="s10">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num">Slide 10 (Live #09)</span>
+          <h2 class="sc-title">Current State (1 of 2): Live Prototype v2 on Vercel</h2>
+        </div>
+        <div class="sc-time">
+          <span>10:30 – 13:00 · 2.5 min</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>Moving to the <strong>Current State of my project</strong> — this slide showcases my live <strong>Prototype v2</strong> already deployed 24/7 on Vercel and connected to Supabase.</p>
+        <div class="cue">ACTION 1: Click "v1 · Old Interface" tab, then switch back to "v2 · Dashboard"</div>
+        <p>Here you can directly compare my earlier Prototype v1 baseline against my redesigned Prototype v2 interface featuring AMKOR's corporate identity, a combined Corrective and Preventive table with 10-records-per-page pagination, in-page pop-up modals so users never lose context, and visual maintenance charts calculated strictly from maintenance records — with zero sensors.</p>
+        <div class="cue">ACTION 2: Click "Preventive Schedule", "In-App Alerts", and "PDF &amp; CSV Export" tabs briefly</div>
+        <p>I have implemented all 7 Use Cases: dedicated Preventive Maintenance scheduling with prominent due dates, In-App Alerts triggered 1 day before and on due dates, and one-click single-file PDF and CSV history exports. Notice also my consistent status colour legend on the left: Green for completed on time, Amber for approaching deadline, and Red for overdue.</p>
+        <div class="cue">ACTION 3: Offer quick live demo</div>
+        <p>If you wish, Dr., I can click <strong>Open Live FMMS</strong> right here to show the live web application during Q&amp;A.</p>
+      </div>
+    </article>
+
+    <!-- SLIDE 11 -->
+    <article class="slide-card" id="s11">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num">Slide 11 (Live #10)</span>
+          <h2 class="sc-title">Current State (2 of 2): Project Status Today</h2>
+        </div>
+        <div class="sc-time">
+          <span>13:00 – 14:30 · 1.5 min</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>Finally, this slide gives an honest, transparent picture of <strong>exactly where my project stands today</strong>.</p>
+        <p>Looking at the 5-stage progress tracker across the top: Stages 1, 2, and 3 — Knowledge Acquisition, Requirements Analysis, and both Prototype v1 and v2 User Design iterations — are complete. Right now, I am at <strong>Stage 4: Phase 4 Construction and Final Review</strong>.</p>
+        <p>In terms of deliverables:</p>
+        <ul>
+          <li>My <strong>Live Web System</strong> covering all 7 Use Cases is <strong>95 percent ready</strong> and running on Vercel.</li>
+          <li>My <strong>Software Requirements Specification</strong> is currently <strong>ongoing</strong> — I am refining the latest Chapter 4 requirements and diagrams.</li>
+          <li>My <strong>Thesis Report (Chapters 1–4)</strong> is at <strong>82 percent draft</strong>, and my <strong>Software Design Document</strong> diagrams are <strong>60 percent complete</strong>.</li>
+        </ul>
+        <p>Over the final sprint to January 2027, only three tasks remain: collecting final AMKOR Prototype v2 review feedback and load-time evidence for Chapter 4, finalizing my Software Requirements Specification, Software Design Document, and Thesis Chapter 5, and preparing for my Final Year Project Exhibition. As noted at the bottom right, formal User Acceptance Testing and factory Cutover remain excluded from scope.</p>
+        <div class="cue">ACTION: Click "View Full Gantt Chart" button if examiner asks to check timeline dates.</div>
+      </div>
+    </article>
+
+    <!-- SLIDE 12 -->
+    <article class="slide-card" id="s12">
+      <div class="sc-head">
+        <div>
+          <span class="sc-num">Slide 12 (Live #11)</span>
+          <h2 class="sc-title">Closing &amp; Questions</h2>
+        </div>
+        <div class="sc-time">
+          <span>14:30 – 15:00 · 0.5 min</span>
+          <label class="done-chk"><input type="checkbox" onchange="this.closest('.slide-card').classList.toggle('done', this.checked)" /> Done</label>
+        </div>
+      </div>
+      <div class="script-body">
+        <p>That concludes my CSP650 Project Progress Presentation for the AMKOR Facilities Maintenance Management System.</p>
+        <p>Thank you very much, <strong>Ts. Dr. Maslina Binti Abdul Aziz</strong> and <strong>Madam Fauziah binti Ahmad</strong>, for your time, guidance, and valuable feedback.</p>
+        <p>I am now open to any questions, comments, or suggestions — and I would be happy to launch the live FMMS application on screen for a quick walkthrough. Thank you.</p>
+      </div>
+    </article>
+
+    <!-- Q&A CHEAT SHEET -->
+    <section class="qa-card" id="qa">
+      <h2>Quick Q&amp;A Cheat Sheet (Likely Examiner Questions)</h2>
+
+      <div class="qa-item">
+        <div class="qa-q">1. "Why did you change from PHP/MySQL/XAMPP in your earlier draft to Next.js + Supabase + Vercel?"</div>
+        <p class="qa-a">"XAMPP only runs locally on one office PC, which wouldn't solve AMKOR's 24/7 mobile on-site access across 3 shifts. Upgrading to Next.js + Supabase + Vercel gives me a single TypeScript codebase, 1–3 second loading speed, built-in PostgreSQL Row Level Security for role isolation, optional photo storage, and free 24/7 cloud hosting."</p>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">2. "Why only 2 roles instead of Admin, Supervisor, and Technician?"</div>
+        <p class="qa-a">"During my structured interview with AMKOR Facilities Department, the stakeholder confirmed that in real plant practice the Supervisor acts as the department administrator while Engineers also perform on-site repairs — merging into 2 roles eliminates unnecessary handoffs."</p>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">3. "Do your downtime charts use IoT sensors?"</div>
+        <p class="qa-a">"No, Dr. Zero sensors are used. Every chart is computed strictly from logged work order timestamps (reported_at to completed_at) in Supabase PostgreSQL."</p>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">4. "Why is there no formal UAT or Cutover?"</div>
+        <p class="qa-a">"Consistent with my Chapter 3 Methodology Scope, my Modified RAD ends at the Construction phase after iterative stakeholder prototype reviews (v1 and v2); full factory Cutover and formal UAT lie outside an individual FYP scope."</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let size = 18;
+    const setSize = (n) => {
+      size = Math.max(14, Math.min(28, n));
+      document.documentElement.style.setProperty('--font-size', size + 'px');
+    };
+    document.getElementById('fontUp').addEventListener('click', () => setSize(size + 2));
+    document.getElementById('fontDown').addEventListener('click', () => setSize(size - 2));
+
+    const darkBtn = document.getElementById('darkBtn');
+    darkBtn.addEventListener('click', () => {
+      const dark = document.body.classList.toggle('dark');
+      darkBtn.textContent = dark ? 'Light' : 'Dark';
+    });
+
+    const timerBtn = document.getElementById('timerBtn');
+    let secs = 15 * 60, tId = null;
+    const pad = (n) => String(n).padStart(2, '0');
+    const paint = () => {
+      const neg = secs < 0, a = Math.abs(secs);
+      timerBtn.textContent = `${neg ? '-' : ''}${pad(Math.floor(a / 60))}:${pad(a % 60)}`;
+      timerBtn.classList.toggle('warn', secs <= 180 && secs > 0);
+      timerBtn.classList.toggle('over', secs <= 0);
+    };
+    timerBtn.addEventListener('click', () => {
+      if (tId) { clearInterval(tId); tId = null; }
+      else { tId = setInterval(() => { secs -= 1; paint(); }, 1000); }
+    });
+    timerBtn.addEventListener('dblclick', () => {
+      if (tId) { clearInterval(tId); tId = null; }
+      secs = 15 * 60;
+      paint();
+    });
+  </script>
+</body>
+</html>
