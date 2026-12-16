@@ -162,10 +162,10 @@
 >
 > In terms of deliverables:
 > - My **Live Web System** covering all 7 Use Cases is **95 percent ready** and running on Vercel.
-> - My **Software Requirements Specification (v1.3)** is **100 percent finalized** with 17 embedded diagrams.
+> - My **Software Requirements Specification** is currently **ongoing** — I am refining the latest Chapter 4 requirements and diagrams.
 > - My **Thesis Report (Chapters 1–4)** is at **82 percent draft**, and my **Software Design Document** diagrams are **60 percent complete**.
 >
-> Over the final sprint to January 2027, only three tasks remain: collecting final AMKOR Prototype v2 review feedback and load-time evidence for Chapter 4, completing the Software Design Document write-up and Thesis Chapter 5, and preparing for my Final Year Project Exhibition. As noted at the bottom right, formal User Acceptance Testing and factory Cutover remain excluded from scope.
+> Over the final sprint to January 2027, only three tasks remain: collecting final AMKOR Prototype v2 review feedback and load-time evidence for Chapter 4, finalizing my Software Requirements Specification, Software Design Document, and Thesis Chapter 5, and preparing for my Final Year Project Exhibition. As noted at the bottom right, formal User Acceptance Testing and factory Cutover remain excluded from scope.
 >
 > *(Action: Click **`View Full Gantt Chart`** button if examiner asks to check timeline dates.)*
 
