@@ -2,13 +2,15 @@
    AMKOR FMMS — Cinematic Editorial Deck Engine (Offline-Ready Static JS)
    - Smooth 520ms photo/section blends + >>> chevron wipe transitions
    - Subtle mouse parallax for layered cut-outs & overlapping typography
+   - Slide Hide/Show Manager [M] (Slide 09 hidden by default, auto-renumbers!)
    - Keyboard (← → Space PgUp PgDn Home End), click, swipe, Agenda jump
    - 15:00 Timer, Speaker Notes [S], Fullscreen [F], Lightbox Zoom
    ========================================================================== */
 
 (function () {
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  const total = slides.length;
+  const allSlides = Array.from(document.querySelectorAll('.slide'));
+  const STORAGE_KEY = 'fmms_hidden_slides_v1';
+
   const progressBar = document.getElementById('progressBar');
   const hudCount = document.getElementById('hudCount');
   const prevBtn = document.getElementById('prevBtn');
@@ -21,6 +23,13 @@
   const notesTitle = document.getElementById('notesTitle');
   const notesBody = document.getElementById('notesBody');
 
+  const slidesBtn = document.getElementById('slidesBtn');
+  const slidesPanel = document.getElementById('slidesPanel');
+  const slidesClose = document.getElementById('slidesClose');
+  const slidesList = document.getElementById('slidesList');
+  const slidesSummary = document.getElementById('slidesSummary');
+  const slidesReset = document.getElementById('slidesReset');
+
   const timerBtn = document.getElementById('timerBtn');
   const fsBtn = document.getElementById('fsBtn');
 
@@ -28,9 +37,53 @@
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCap = document.getElementById('lightboxCap');
 
-  let current = 0;
-  let lastTheme = slides[0]?.dataset.theme || 'dark';
   const pad2 = (n) => String(n).padStart(2, '0');
+
+  // Assign stable slide IDs
+  allSlides.forEach((s, idx) => {
+    if (!s.dataset.id) s.dataset.id = `s${idx + 1}`;
+  });
+
+  function getDefaultHidden() {
+    return new Set(
+      allSlides.filter((s) => s.dataset.defaultHidden === 'true').map((s) => s.dataset.id)
+    );
+  }
+
+  function loadHidden() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return new Set(parsed);
+      }
+    } catch (_) {}
+    return getDefaultHidden();
+  }
+
+  function saveHidden(set) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set)));
+    } catch (_) {}
+  }
+
+  let hiddenSet = loadHidden();
+  let visibleSlides = [];
+  let current = 0;
+  let lastTheme = allSlides[0]?.dataset.theme || 'dark';
+
+  function refreshVisibleSlides() {
+    visibleSlides = allSlides.filter((s) => !hiddenSet.has(s.dataset.id));
+    if (visibleSlides.length === 0) {
+      hiddenSet.clear();
+      visibleSlides = [...allSlides];
+    }
+    const total = visibleSlides.length;
+    visibleSlides.forEach((s, i) => {
+      const footerSpan = s.querySelector('.slide-footer span:last-child');
+      if (footerSpan) footerSpan.textContent = `${pad2(i + 1)} / ${pad2(total)}`;
+    });
+  }
 
   function playChevronWipe() {
     if (!chevronWipe) return;
@@ -39,18 +92,70 @@
     chevronWipe.classList.add('play');
   }
 
-  function goTo(targetIdx, withHash = true) {
-    const next = Math.max(0, Math.min(total - 1, targetIdx));
-    if (next === current && slides[current].classList.contains('active')) return;
+  function renderSlideManager() {
+    if (!slidesList) return;
+    const activeEl = visibleSlides[current];
+    slidesList.innerHTML = '';
+    allSlides.forEach((s) => {
+      const isHidden = hiddenSet.has(s.dataset.id);
+      const isCurrent = s === activeEl;
+      const row = document.createElement('div');
+      row.className = `sm-row${isCurrent ? ' current' : ''}${isHidden ? ' is-hidden' : ''}`;
 
-    const nextTheme = slides[next].dataset.theme || 'light';
-    // Trigger >>> chevron wipe when crossing Light <-> Dark/Blue sections or jumping into Methodology/Dashboard
-    if (nextTheme !== lastTheme || next === 6 || next === 7) {
+      const jump = document.createElement('button');
+      jump.type = 'button';
+      jump.className = 'sm-jump';
+      jump.textContent = s.dataset.title || s.dataset.id;
+      jump.addEventListener('click', () => {
+        if (hiddenSet.has(s.dataset.id)) {
+          hiddenSet.delete(s.dataset.id);
+          saveHidden(hiddenSet);
+          refreshVisibleSlides();
+        }
+        const idx = visibleSlides.indexOf(s);
+        if (idx >= 0) goTo(idx);
+      });
+
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'sm-toggle';
+      toggle.textContent = isHidden ? 'Hidden · Show' : 'Visible · Hide';
+      toggle.addEventListener('click', () => {
+        const currentlyActive = visibleSlides[current];
+        if (hiddenSet.has(s.dataset.id)) {
+          hiddenSet.delete(s.dataset.id);
+        } else {
+          if (visibleSlides.length <= 1) return; // keep at least 1 slide visible
+          hiddenSet.add(s.dataset.id);
+        }
+        saveHidden(hiddenSet);
+        refreshVisibleSlides();
+        const newIdx = visibleSlides.indexOf(currentlyActive);
+        goTo(newIdx >= 0 ? newIdx : Math.min(current, visibleSlides.length - 1), true, true);
+      });
+
+      row.appendChild(jump);
+      row.appendChild(toggle);
+      slidesList.appendChild(row);
+    });
+    if (slidesSummary) {
+      slidesSummary.textContent = `Showing ${visibleSlides.length} of ${allSlides.length} slides`;
+    }
+  }
+
+  function goTo(targetIdx, withHash = true, force = false) {
+    const total = visibleSlides.length;
+    const next = Math.max(0, Math.min(total - 1, targetIdx));
+    const nextSlide = visibleSlides[next];
+    if (!force && next === current && nextSlide.classList.contains('active')) return;
+
+    const nextTheme = nextSlide.dataset.theme || 'light';
+    if (!force && (nextTheme !== lastTheme || next === 5 || next === 7)) {
       playChevronWipe();
     }
     lastTheme = nextTheme;
 
-    slides.forEach((s, i) => s.classList.toggle('active', i === next));
+    allSlides.forEach((s) => s.classList.toggle('active', s === nextSlide));
     current = next;
 
     hudCount.innerHTML = `${pad2(current + 1)} <span>/ ${pad2(total)}</span>`;
@@ -58,9 +163,10 @@
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
 
-    const activeSlide = slides[current];
-    notesTitle.textContent = `Speaker Notes · ${activeSlide.dataset.title || pad2(current + 1)}`;
-    notesBody.textContent = activeSlide.dataset.notes || '';
+    notesTitle.textContent = `Speaker Notes · ${nextSlide.dataset.title || pad2(current + 1)}`;
+    notesBody.textContent = nextSlide.dataset.notes || '';
+
+    renderSlideManager();
 
     if (withHash) history.replaceState(null, '', `#slide-${current + 1}`);
   }
@@ -71,6 +177,25 @@
   // Agenda jump rows
   document.querySelectorAll('[data-goto]').forEach((el) => {
     el.addEventListener('click', () => goTo(parseInt(el.dataset.goto, 10) - 1));
+  });
+
+  // Slide Manager Drawer [M]
+  function toggleSlidesPanel(force) {
+    if (!slidesPanel || !slidesBtn) return;
+    const open = typeof force === 'boolean' ? force : !slidesPanel.classList.contains('open');
+    slidesPanel.classList.toggle('open', open);
+    slidesBtn.classList.toggle('active', open);
+    if (open) renderSlideManager();
+  }
+  slidesBtn?.addEventListener('click', () => toggleSlidesPanel());
+  slidesClose?.addEventListener('click', () => toggleSlidesPanel(false));
+  slidesReset?.addEventListener('click', () => {
+    const currentlyActive = visibleSlides[current];
+    hiddenSet = getDefaultHidden();
+    saveHidden(hiddenSet);
+    refreshVisibleSlides();
+    const idx = visibleSlides.indexOf(currentlyActive);
+    goTo(idx >= 0 ? idx : 0, true, true);
   });
 
   // Keyboard navigation
@@ -90,15 +215,19 @@
       goTo(0);
     } else if (e.key === 'End') {
       e.preventDefault();
-      goTo(total - 1);
+      goTo(visibleSlides.length - 1);
     } else if (e.key.toLowerCase() === 's') {
       e.preventDefault();
       toggleNotes();
+    } else if (e.key.toLowerCase() === 'm') {
+      e.preventDefault();
+      toggleSlidesPanel();
     } else if (e.key.toLowerCase() === 'f') {
       e.preventDefault();
       toggleFs();
     } else if (e.key === 'Escape') {
       toggleNotes(false);
+      toggleSlidesPanel(false);
     }
   });
 
@@ -118,10 +247,10 @@
     }
   }, { passive: true });
 
-  // Gentle scroll-wheel slide navigation (debounced so trackpads feel smooth)
+  // Gentle scroll-wheel slide navigation
   let wheelLock = false;
   window.addEventListener('wheel', (e) => {
-    if (lightbox.classList.contains('open') || wheelLock) return;
+    if (lightbox.classList.contains('open') || slidesPanel?.classList.contains('open') || wheelLock) return;
     if (Math.abs(e.deltaY) < 28) return;
     wheelLock = true;
     if (e.deltaY > 0) goTo(current + 1);
@@ -190,7 +319,7 @@
   });
   lightbox.addEventListener('click', closeLightbox);
 
-  // Slide 08 Interactive Module Tabs
+  // Interactive Module Tabs
   const dTabs = Array.from(document.querySelectorAll('.dash-tab'));
   const dFrame = document.getElementById('dashFrame');
   const dImg = document.getElementById('dashImg');
@@ -211,17 +340,10 @@
 
   // URL hash route sync
   function syncHash() {
+    refreshVisibleSlides();
     const m = window.location.hash.match(/^#slide-(\d+)$/);
-    const idx = m ? parseInt(m[1], 10) - 1 : 0;
-    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-    current = idx;
-    lastTheme = slides[current]?.dataset.theme || 'dark';
-    hudCount.innerHTML = `${pad2(current + 1)} <span>/ ${pad2(total)}</span>`;
-    progressBar.style.width = `${(((current + 1) / total) * 100).toFixed(2)}%`;
-    prevBtn.disabled = current === 0;
-    nextBtn.disabled = current === total - 1;
-    notesTitle.textContent = `Speaker Notes · ${slides[current]?.dataset.title || pad2(current + 1)}`;
-    notesBody.textContent = slides[current]?.dataset.notes || '';
+    const idx = m ? Math.max(0, Math.min(visibleSlides.length - 1, parseInt(m[1], 10) - 1)) : 0;
+    goTo(idx, false, true);
   }
   window.addEventListener('hashchange', syncHash);
   syncHash();
