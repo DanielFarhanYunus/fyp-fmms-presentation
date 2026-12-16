@@ -17,7 +17,7 @@
 >
 > Today, I am pleased to present my CSP650 Project Progress for the **Development of Facilities Maintenance Management System (FMMS) with Dashboard Capability for AMKOR Technology Malaysia Sdn. Bhd.**, located in Telok Panglima Garang, Selangor.
 >
-> Throughout this 15-minute presentation, I will not only walk through my background, literature review, and methodology, but also highlight **three major new findings and updates since my Proposal**:
+> Throughout this 15-minute presentation, I will not only walk through my background, literature review, and methodology, but also highlight **three major new findings and updates**:
 > 1. Simplifying the system to **2 real plant roles**,
 > 2. Upgrading my technology stack to **Next.js, Supabase, and Vercel**, and
 > 3. Expanding my database from **4 to 6 tables** into a live, working **Prototype v2**.
@@ -43,7 +43,7 @@
 
 > To address these issues, my **Project Aim** is to develop a web-based Facilities Maintenance Management System that centralises maintenance records, provides real-time work order visibility, and replaces AMKOR's manual paper and Excel tracking.
 >
-> I have three clear objectives directly from my Proposal:
+> I have three clear objectives defined in Chapter 1:
 > - **Objective 1:** To identify the requirements of the Facilities Maintenance Management System for AMKOR Technology Malaysia.
 > - **Objective 2:** To design the system with dashboard capability.
 > - **Objective 3:** To develop the system with dashboard capability.
@@ -96,12 +96,12 @@
 
 > Slide 7 presents **Table 3.1** from Chapter 3, mapping every phase directly to its activities, tools, deliverables, and Project Objectives.
 >
-> - **Knowledge Acquisition** established my Proposal Chapters 1 to 3.
+> - **Knowledge Acquisition** established Chapters 1 to 3.
 > - **Requirements Analysis** achieved **Objective 1** through structured AMKOR interviews, my Use Case Diagram, and the Software Requirements Specification.
 > - **Phase 3 User Design** achieved **Objective 2** across two rounds: Iteration 1 designed and tested Prototype v1, while Iteration 2 refined the architecture and wireframes into Prototype v2.
 > - Finally, **Construction** achieves **Objective 3** by developing the operational database, front-end and back-end logic, interactive dashboard, and reporting module.
 >
-> *(Point to gold badge & Construction row)* I would like to emphasize one key **technology update since my Proposal**: I upgraded the implementation stack from the earlier draft of PHP, MySQL, and XAMPP to a modern single-codebase stack — **Next.js with TypeScript, Tailwind CSS, Supabase PostgreSQL, jsPDF, and Vercel Cloud Hosting** — giving AMKOR 1-to-3 second loading speed, built-in Row Level Security, and 24/7 cloud accessibility.
+> *(Point to gold badge & Construction row)* I would like to emphasize one key **technology update**: I upgraded the implementation stack from the earlier draft of PHP, MySQL, and XAMPP to a modern single-codebase stack — **Next.js with TypeScript, Tailwind CSS, Supabase PostgreSQL, jsPDF, and Vercel Cloud Hosting** — giving AMKOR 1-to-3 second loading speed, built-in Row Level Security, and 24/7 cloud accessibility.
 
 ---
 
@@ -183,11 +183,11 @@
 
 ## Quick Q&A Cheat Sheet (Likely Examiner Questions)
 
-1. **"Why did you change from PHP/MySQL/XAMPP in your Proposal to Next.js + Supabase + Vercel?"**
+1. **"Why did you change from PHP/MySQL/XAMPP in your earlier draft to Next.js + Supabase + Vercel?"**
    - *"XAMPP only runs locally on one office PC, which wouldn't solve AMKOR's 24/7 mobile on-site access across 3 shifts. Upgrading to Next.js + Supabase + Vercel gives me a single TypeScript codebase, 1–3 second loading speed, built-in PostgreSQL Row Level Security for role isolation, optional photo storage, and free 24/7 cloud hosting."*
 2. **"Why only 2 roles instead of Admin, Supervisor, and Technician?"**
    - *"During my structured interview with AMKOR Facilities Department, the stakeholder confirmed that in real plant practice the Supervisor acts as the department administrator while Engineers also perform on-site repairs — merging into 2 roles eliminates unnecessary handoffs."*
 3. **"Do your downtime charts use IoT sensors?"**
    - *"No, Dr. Zero sensors are used. Every chart is computed strictly from logged work order timestamps (`reported_at` to `completed_at`) in Supabase PostgreSQL."*
 4. **"Why is there no formal UAT or Cutover?"**
-   - *"Consistent with my Proposal Methodology Scope, my Modified RAD ends at the Construction phase after iterative stakeholder prototype reviews (v1 and v2); full factory Cutover and formal UAT lie outside an individual FYP scope."*
+   - *"Consistent with my Chapter 3 Methodology Scope, my Modified RAD ends at the Construction phase after iterative stakeholder prototype reviews (v1 and v2); full factory Cutover and formal UAT lie outside an individual FYP scope."*
